@@ -192,7 +192,7 @@ td:last-child{font-weight:600}
 <section id="about" class="w"><h2>Plan your future better</h2><p>Aheadly shows where your money could take you. Pick a tool, type a few numbers, and the answer appears as you type. It is free, needs no login, and your numbers stay on your device.</p>
 <div><div class="tool"><h3>SIP</h3><p><strong>Invest a fixed amount every month and see what it grows to.</strong></p><p>Each instalment earns returns, and those returns earn returns too. We add them all up to your last month.</p><button type="button" data-go="sip">Try SIP</button></div><div class="tool"><h3>Goal</h3><p><strong>Know the amount you want? Find the SIP that gets you there.</strong></p><p>We work backwards from your target and date to the monthly amount you need today.</p><button type="button" data-go="goal">Try Goal</button></div><div class="tool"><h3>Life</h3><p><strong>See if your money will last through retirement.</strong></p><p>Four answers draw one curve: it rises while you save and falls while you spend. Add a home, car or college if you like.</p><button type="button" data-go="life">Try Life</button></div><div class="tool"><h3>SWP</h3><p><strong>Turn your savings into a regular income.</strong></p><p>Your money keeps earning while you withdraw. We show what is left, or when it runs out.</p><button type="button" data-go="swp">Try SWP</button></div><div class="tool"><h3>Compound</h3><p><strong>Invest once and leave it alone.</strong></p><p>Interest is added monthly, quarterly, half-yearly or yearly, and the next interest is earned on the bigger amount.</p><button type="button" data-go="ci">Try Compound</button></div></div></section>
 <section id="join"><div class="w"><div><h2>Keep your plan on track</h2><p class="sub">Leave your name and email to hear about new tools and get tips for reviewing your plan.</p>
-<details><summary>How your details are used</summary><p>Only your name and email are sent. The numbers you type into the calculator stay in your browser. Your details are not sold. We email you only if you tick the box. To be removed, reply to any email and ask.</p></details></div>
+<details><summary>How your details are used</summary><p>Only your name and email are sent. The numbers you type into the calculator stay in your browser. Your details are not sold. We email you only if you ask us to. To be removed, reply to any email and ask.</p></details></div>
 <form id="jf" name="signup" method="POST" data-netlify="true" netlify-honeypot="website"><input type="hidden" name="form-name" value="signup"><p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <label class="t">Name<input id="j-name" name="name" autocomplete="name" maxlength="80" required></label>
 <label class="t">Email<input id="j-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
@@ -211,6 +211,20 @@ td:last-child{font-weight:600}
 #gate button.x{background:none;color:var(--dim);font-weight:500;min-height:44px}
 #gate button:disabled{opacity:.6}#gate .m{font-size:14px;color:var(--dim)}
 </style>
+<style>
+#hi{position:fixed;inset:auto 16px 16px auto;z-index:8;width:min(400px,calc(100vw - 32px));margin:0;border:0;border-radius:20px;padding:20px;background:var(--card);color:var(--ink);box-shadow:0 18px 70px #0a0336b3,0 0 0 1px var(--line)}
+#hi form{display:grid;gap:10px;margin:0}#hi h2{padding-right:44px}
+#hi input{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);padding:2px 16px 0}
+#hi button{min-height:48px;border:0;border-radius:12px;padding:2px 20px 0;font-weight:700;background:var(--mari);color:#1e0c5c}
+#hi button:disabled{opacity:.6}
+#hi #hx{position:absolute;top:10px;right:10px;width:44px;min-height:44px;padding:0;background:none;color:var(--dim);font-size:26px;line-height:1;font-weight:400}
+#hi .m{font-size:14px;color:var(--dim)}
+@media(max-width:520px){#hi{inset:auto 16px 16px 16px;width:auto}}
+</style>
+<dialog id="hi" aria-labelledby="ht"><button type="button" id="hx" aria-label="Close">×</button><form id="hf"><h2 id="ht">Get money tips that help</h2><p>New tools and simple planning tips, sent to your inbox.</p>
+<input id="h-name" name="name" autocomplete="name" maxlength="80" placeholder="Your name" aria-label="Your name" required>
+<input id="h-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="Your email" aria-label="Your email" required>
+<button id="hb">Yes, email me</button><p class="m" id="hm" role="status">You can stop at any time.</p></form></dialog>
 <dialog id="gate" aria-labelledby="gt"><form id="gf" method="dialog"><h2 id="gt">Get your Excel model</h2><p>Enter your name and email, and the download starts.</p>
 <label class="l">Name<input id="g-name" name="name" autocomplete="name" maxlength="80" required></label>
 <label class="l">Email<input id="g-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
@@ -667,13 +681,28 @@ const keep=async()=>{
   }catch(e){say('The file was not saved. Tap the button to try again.')}
 };
 // ask for name and email once, then remember on this device
-$('xlb').onclick=()=>known?keep():$('gate').showModal();
+$('xlb').onclick=()=>{if($('hi').open)bye();known?keep():$('gate').showModal()};
 $('jx').onclick=keep;$('gx').onclick=()=>$('gate').close();
 $('gate').onclick=e=>{if(e.target===$('gate'))$('gate').close()};
 $('gf').onsubmit=async e=>{
   e.preventDefault();const b=$('gb'),d=new FormData(e.target);d.set('form-name','signup');d.set('website','');b.disabled=true;b.textContent='Preparing…';
   try{await post(d);remember()}catch{} // a failed send never blocks the download
   b.disabled=false;b.textContent='Download Excel';$('gate').close();keep();
+};
+/* ---- welcome card: once per device, a few seconds after arriving, never while someone is typing ---- */
+let met=false;try{met=localStorage.getItem('aheadly-hi')==='1'}catch{}
+const bye=()=>{met=true;$('hi').close();try{localStorage.setItem('aheadly-hi','1')}catch{}};
+const greet=()=>{
+  if(met||known)return;
+  if($('gate').open||document.hidden||/INPUT|SELECT/.test(document.activeElement?.tagName)){setTimeout(greet,4000);return}
+  const had=document.activeElement;$('hi').show();document.activeElement?.blur?.();had?.focus?.({preventScroll:true});
+};
+setTimeout(greet,6000);
+$('hx').onclick=bye;$('hi').onkeydown=e=>{if(e.key==='Escape')bye()};
+$('hf').onsubmit=async e=>{
+  e.preventDefault();const b=$('hb'),d=new FormData(e.target);d.set('form-name','signup');d.set('website','');d.set('consent','yes');b.disabled=true;
+  try{await post(d);remember();$('hm').textContent='Thank you, you are on the list.'+NOTE;setTimeout(bye,1800)}
+  catch{$('hm').textContent='That did not go through. Please try again.';b.disabled=false}
 };
 /* ---- start ---- */
 const hot=window.claude?.hot;
