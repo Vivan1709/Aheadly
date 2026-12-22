@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Aheadly: SIP, SWP and life money calculator</title>
+<meta name="description" content="Plan your future better. Free SIP, SWP, goal and life timeline calculators in rupees.">
+<link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2b1479">
+<meta property="og:title" content="Aheadly: see where your money takes you"><meta property="og:description" content="Free SIP, SWP, goal and life timeline calculators in rupees."><meta property="og:image" content="https://aheadly-rsjn.netlify.app/share.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%221024%22%20height%3D%221024%22%20role%3D%22img%22%20aria-label%3D%22aheadly%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2226%22%20fill%3D%22%232b1479%22/%3E%3Cg%20transform%3D%22translate%2816.6%206.5%29%20scale%28.98%29%22%3E%3Cpath%20d%3D%22M4%2053a17.5%2017.5%200%201%200%2035%200a17.5%2017.5%200%201%200-35%200ZM39%2035.5V70.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2220.5%22%20r%3D%228.4%22%20fill%3D%22%23ffb728%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="Compound interest calculator with SIP, goal planner and SWP calculators, in Indian rupees. Pick monthly, quarterly, half-yearly or yearly compounding, and see the final value, its worth after inflation, a growth curve and a yearly table. A stress test shows results if returns come in higher or lower. The goal tab finds the SIP needed for a target. The Life tab draws one curve by age, with big expenses to drag along it. Deep violet page with marigold curves. Also called a retirement calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#130a2c);--ink:light-dark(#1d1040,#f5f1ff);--dim:light-dark(#625880,#b3a8d3);--line:light-dark(#e4def2,#35285f);--card:light-dark(#fff,#1c1140);--soft:light-dark(#f1ecfc,#2a1c58);--vio:light-dark(#5a35d6,#a48cff);
+--field:#2b1479;--deep:#1e0c5c;--mari:#ffb728;--lav:#9a86f5;--fdim:#c9bdf6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 "Anek Latin",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,p,dl,dd{margin:0}
+h2{font-size:26px;line-height:1.1;font-weight:650;font-stretch:90%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mari);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#field{background:radial-gradient(90% 70% at 85% 0,#4a26b8 0,transparent 70%),var(--field);color:#fff;padding-block:18px 40px}
+#top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;margin-bottom:20px}
+h1{font-size:19px;font-weight:600;line-height:1.2}
+body{padding-bottom:72px}
+#tabs{position:fixed;inset:auto 0 0;z-index:6;display:flex;background:var(--deep);padding:6px 6px 8px;box-shadow:0 -6px 24px #0e044a59}
+#tabs button{flex:1;min-height:56px;border:0;border-radius:12px;background:none;color:var(--fdim);padding:2px 0 0;font-size:14px;font-weight:500;line-height:1.2}
+#tabs svg{display:block;margin:0 auto 1px}
+#tabs [aria-selected=true]{color:#fff;background:#4526b0;font-weight:650}
+#tabs [aria-selected=true] svg{color:var(--mari)}
+#intro{color:var(--fdim);margin:-8px 0 16px}#intro b{color:#fff}
+@media(min-width:900px){body{padding-bottom:0}#tabs{position:static;flex:0 1 520px;border-radius:14px;padding:4px;box-shadow:none}#tabs svg{display:none}#tabs button{min-height:44px;font-size:17px;border-radius:10px}#tabs [aria-selected=true]{background:#fff;color:var(--deep)}#intro{font-size:19px;margin:-14px 0 24px}}
+#grid{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+#say{color:var(--fdim);max-width:46ch}
+#big{font-size:clamp(52px,16vw,112px);line-height:1;font-weight:700;font-stretch:80%;letter-spacing:-.015em;margin:4px 0 0;overflow-wrap:anywhere}
+#real{font-size:18px}#real b{color:var(--mari);font-weight:650}
+@media(min-width:900px){#field{padding-block:26px 56px}#top{margin-bottom:36px}#grid{grid-template-columns:392px minmax(0,1fr);column-gap:56px;align-items:start}#grid{grid-template-rows:auto auto 1fr}#form{grid-column:1;grid-row:1/4}#res{grid-column:2;grid-row:1}#sum{grid-column:2;grid-row:2}#xlw{grid-column:2;grid-row:3}}
+#mini{position:fixed;inset:0 0 auto;z-index:5;background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px 10px;transform:translateY(-110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#mini.on{transform:none;visibility:visible}
+#mini span{color:var(--fdim);font-size:15px}#mini b{font-size:22px;line-height:1;font-stretch:85%}
+@media(min-width:900px){#mini{display:none}}
+</style>
+<div id="mini" aria-hidden="true"><span></span><b></b></div>
+<div id="field"><div class="w">
+<header id="top"><h1><svg viewBox="-6 4 393 104" width="152" height="40" role="img" aria-label="Aheadly" style="display:block"><path d="M0 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0ZM40 40V80M63 12V80M63 59a19 19 0 0 1 38 0V80M120 60H160A20 20 0 1 0 154.5 73.8M177 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0ZM217 40V80M236 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0ZM276 12V80M299 12V80M322 40V61a19 19 0 0 0 38 0M360 40V82A19 19 0 0 1 327 95" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="377" cy="21" r="7.8" fill="#ffb728"/></svg><span style="display:block;font-size:16px;font-weight:400;color:var(--fdim);margin-top:4px">Plan your future better</span></h1>
+<div id="tabs" role="tablist" aria-label="Calculator"><button role="tab" id="t-ci" data-t="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 2 5-6"/></svg>Compound</button><button role="tab" id="t-sip" data-t="sip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20V9M20 20V5"/></svg>SIP</button><button role="tab" id="t-goal" data-t="goal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>Goal</button><button role="tab" id="t-swp" data-t="swp"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>SWP</button><button role="tab" id="t-life" data-t="life"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19c6 0 9-3 11-12l7 8"/></svg>Life</button></div></header>
+<p id="intro"></p>
+<div id="grid">
+<style>
+#chart{position:relative;margin-top:20px}
+#svg{display:block;width:100%;height:clamp(180px,32vw,320px);touch-action:pan-y;overflow:visible}
+.life #svg{height:clamp(200px,32vw,340px)}
+.life #real{margin-top:6px;font-size:20px}
+.life #facts{display:block;margin:0}
+.life #facts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0 9px;border-top:1px solid #ffffff2e}
+.life #facts dt{font-size:17px}.life #facts dd{text-align:right;flex:none}
+#fnote{color:var(--fdim);font-size:15px}#fnote:empty{display:none}
+@media(max-width:899px){.life #sum{order:1}.life #form{order:2}.life #xlw{order:3}}
+.life #low>:first-child{grid-column:1/-1}
+.life .s{grid-template-columns:72px minmax(0,1fr) 112px;gap:10px}
+h1{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1 1 100%}h1 span{margin:0!important}
+@media(min-width:900px){h1{display:block;flex:none}.life .s{grid-template-columns:90px minmax(0,1fr) 130px;gap:16px}}
+#fix{min-height:46px;margin-top:12px;border:0;border-radius:12px;background:var(--mari);color:#1e0c5c;font-weight:700;padding:3px 20px 0}
+#svg text{font-size:14px;fill:var(--fdim)}
+#tip{position:absolute;top:0;background:#fff;color:#1d1040;border-radius:10px;padding:8px 12px 6px;font-size:15px;line-height:1.35;pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px #0a033680}
+#tip b{display:block;font-size:20px;font-stretch:88%}
+#key{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px;color:var(--fdim);margin-top:8px}
+#key i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:7px}
+#split{display:flex;gap:3px;height:14px}
+#split i{border-radius:4px;min-width:3px}
+#xl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+#xl button{min-height:50px;border:1.5px solid var(--lav);border-radius:12px;background:none;font-weight:600;padding:3px 20px 0}
+#xl button:disabled{opacity:.6}
+#xl p{color:var(--fdim);font-size:15px;max-width:44ch}
+#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:14px 24px;margin-top:14px}
+#facts dt{color:var(--fdim);font-size:15px;line-height:1.25}
+#facts dt i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+#facts dd{font-size:23px;font-weight:600;font-stretch:88%;line-height:1.25}
+</style>
+<section id="res"><p id="say"></p><div id="big"></div><p id="real"></p><button type="button" id="fix" hidden></button><p id="warn"></p>
+<div id="chart"><svg id="svg" tabindex="0" role="img"></svg><div id="tip" hidden></div></div>
+<div id="key"></div></section>
+<style>
+#form{color:var(--ink)}
+#card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #0e044a66}
+.f{background:var(--card);padding:12px 16px 8px;display:flex;align-items:flex-end;gap:8px;transition:background .15s}
+.f:focus-within:not(.p){background:var(--soft)}
+.wide{grid-column:1/-1}
+.f label{flex:1;display:block;color:var(--dim);font-size:15px;line-height:1.2;cursor:text}
+.in{display:flex;align-items:baseline;gap:5px;color:var(--ink);font-size:25px;font-weight:600;font-stretch:88%}
+.in input{width:100%;height:40px;padding:0;border:0;background:none;outline:0}
+.in span{flex:none;color:var(--dim);font-size:18px;font-weight:400;white-space:nowrap}
+.f select{flex:none;max-width:60%;height:44px;border:0;border-radius:10px;padding:2px 32px 0 14px;margin-bottom:4px;font-weight:500;appearance:none;-webkit-appearance:none;background:var(--soft) no-repeat right 12px center/11px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237b62e0' stroke-width='2'/%3E%3C/svg%3E")}
+select option{background:var(--card);color:var(--ink)}
+.f select.full{max-width:none;width:100%;margin-top:4px}
+.p{display:block;padding-bottom:14px}
+.p>p{color:var(--dim);font-size:15px;line-height:1.2}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,auto);background:var(--soft);border-radius:12px;padding:3px;margin-top:8px}
+.seg button{min-height:44px;border:0;border-radius:9px;background:none;font-size:16px;padding:2px 4px 0;line-height:1.1}
+.seg [aria-pressed=true]{background:#5a35d6;color:#fff;font-weight:600}
+#srch:not(:empty){margin-top:9px}
+.more{grid-column:1/-1;background:var(--card)}
+.more summary{cursor:pointer;padding:14px 16px;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center}
+.more summary::-webkit-details-marker,.fold summary::-webkit-details-marker{display:none}
+.more summary b{font-weight:600}.more summary span{grid-column:1;color:var(--dim);font-size:15px;line-height:1.3}
+.more summary::after,.fold summary::after{content:"";width:10px;height:10px;border:solid var(--vio);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-right:4px}
+.more summary::after{grid-column:2;grid-row:1/3}
+.more[open] summary::after,.fold[open] summary::after{transform:rotate(-135deg)}
+.in2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.note{grid-column:1/-1;background:var(--card);color:var(--dim);font-size:15px;padding:10px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:44px;border:0;border-radius:22px;background:var(--soft);padding:2px 16px 0;font-weight:500}
+.fold summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
+#warn{color:var(--mari);margin-top:6px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 8px;padding:8px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{margin-top:8px}
+.ev input{width:100%;height:44px;border:0;border-radius:9px;background:var(--soft);padding:2px 10px 0}
+.ev div{display:grid;grid-template-columns:auto 58px auto minmax(0,1fr);gap:8px;align-items:center;margin-top:6px;grid-column:1/-1;color:var(--dim)}
+.ev div input{color:var(--ink);font-weight:600}
+.ev button,#add{min-height:44px;border:0;border-radius:9px;background:none;font-size:16px}
+.ev button{font-size:24px;line-height:1;color:var(--dim)}
+#add{background:var(--soft);font-weight:600;width:100%;margin-top:6px}
+.pin{cursor:ew-resize}
+#reset{min-height:44px;background:none;border:0;color:#fff;text-decoration:underline;text-decoration-color:var(--lav);text-underline-offset:4px;padding:4px 0;margin-top:8px}
+</style>
+<section id="form" aria-label="Inputs"><div id="card"></div><button type="button" id="reset">Reset to example</button></section>
+<section id="sum"><div id="split"></div><dl id="facts"></dl><p id="fnote"></p></section>
+<section id="xlw"><div id="xl"><button type="button" id="xlb">Download Excel model</button><p id="xlm" role="status">Every month, with payouts. Change a number in Excel and it recalculates.</p></div></section>
+</div></div></div>
+<style>
+#low{display:grid;gap:14px 64px;padding-block:24px 8px;align-items:start;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){#low{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding-top:52px;row-gap:36px}#yrs{grid-column:1/-1}}
+.sub{color:var(--dim);margin-top:6px;max-width:58ch}
+#gap{max-width:420px;margin:16px 0 10px}
+.s{display:grid;grid-template-columns:44px minmax(0,1fr) 84px 88px;gap:12px;align-items:center;min-height:46px}
+.s>*{white-space:nowrap}
+.s i{display:block;height:22px;border-radius:0 6px 6px 0;background:var(--vio);opacity:.45;min-width:3px}
+.s span:nth-child(3){font-weight:600;font-size:19px;font-stretch:88%;text-align:right}
+.s span:nth-child(4){text-align:right;color:var(--dim);font-size:16px}
+.s.me i{background:var(--mari);opacity:1}.s.me span{font-weight:700;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:11px 0 8px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:400;font-size:15px;vertical-align:bottom;line-height:1.2}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child{font-weight:600}
+#cmp{margin-top:14px}
+#cmp .me td{font-weight:700}#cmp .me td:first-child::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--mari);margin-right:8px}
+#yr{margin-top:12px}#yr.cut tr:nth-child(n+11){display:none}
+#all{min-height:46px;margin-top:16px;border:0;border-radius:12px;background:var(--soft);padding:3px 20px 0;font-weight:600}
+#notes{color:var(--dim);font-size:15px;padding-block:20px 48px;display:grid;gap:8px}#notes p{max-width:78ch}
+@media(max-width:420px){.s{grid-template-columns:38px minmax(0,1fr) 74px 78px;gap:9px}}
+</style>
+<div class="w"><div id="low">
+<details class="fold" open><summary><h2>If returns are higher or lower</h2></summary><p class="sub" id="sth"></p>
+<div class="seg" id="gap" role="group" aria-label="Stress test step"><button type="button" data-v="1">±1%</button><button type="button" data-v="2">±2%</button><button type="button" data-v="3">±3%</button><button type="button" data-v="5">±5%</button></div>
+<div id="stress"></div></details>
+<details class="fold wide" id="cmpS"><summary><h2>Same plan, different compounding</h2></summary><table id="cmp"><thead><tr><th>Compounded</th><th>True yearly rate</th><th id="cmph"></th></tr></thead><tbody></tbody></table></details>
+<details class="fold wide" id="yrs"><summary><h2>Year by year</h2></summary><table id="yr"><thead></thead><tbody></tbody></table><button type="button" id="all"></button></details>
+</div>
+</div>
+<style>
+#join{background:var(--field);color:#fff;padding-block:44px;margin-top:28px}
+#join .w{display:grid;gap:24px 64px;grid-template-columns:minmax(0,1fr)}
+#join h2{font-size:34px}#join .sub{color:var(--fdim)}
+#jf{display:grid;gap:14px}
+#jf label.t{display:block;color:var(--fdim);font-size:15px}
+#jf .t input{display:block;width:100%;height:50px;margin-top:4px;border:0;border-radius:12px;background:#fff;color:#1d1040;padding:2px 16px 0}
+#jf .ok{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding-top:8px;font-size:16px}
+#jf .ok input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--mari)}
+#jf button{min-height:52px;border:0;border-radius:12px;background:var(--mari);color:#1e0c5c;font-weight:700;padding:2px 24px 0}
+#jf button:disabled{opacity:.6}
+#join details{color:var(--fdim);font-size:15px}#join summary{min-height:44px;padding-top:10px;cursor:pointer}
+#jm{font-weight:600}#jm:empty{display:none}
+@media(min-width:900px){#join .w{grid-template-columns:minmax(0,1fr) 420px}}
+</style>
+<style>
+#about{padding-block:36px 12px}#about h2{font-size:34px}
+#about>p{font-size:19px;max-width:62ch;margin-top:10px}
+.tool{display:grid;gap:6px 40px;padding:20px 0;border-top:1px solid var(--line)}
+.tool:first-child{margin-top:22px}
+.tool h3{margin:0;font-size:26px;line-height:1.1;font-weight:700;font-stretch:85%}
+.tool strong{font-weight:600}.tool p:last-of-type{color:var(--dim)}
+.tool button{justify-self:start;min-height:44px;margin-top:6px;border:0;border-radius:12px;background:var(--soft);padding:2px 18px 0;font-weight:600}
+@media(min-width:900px){.tool{grid-template-columns:130px minmax(0,1fr) minmax(0,1.3fr) 150px;align-items:center}.tool button{margin:0;justify-self:end}}
+</style>
+<section id="about" class="w"><h2>Plan your future better</h2><p>Aheadly shows where your money could take you. Pick a tool, type a few numbers, and the answer appears as you type. It is free, needs no login, and your numbers stay on your device.</p>
+<div><div class="tool"><h3>SIP</h3><p><strong>Invest a fixed amount every month and see what it grows to.</strong></p><p>Each instalment earns returns, and those returns earn returns too. We add them all up to your last month.</p><button type="button" data-go="sip">Try SIP</button></div><div class="tool"><h3>Goal</h3><p><strong>Know the amount you want? Find the SIP that gets you there.</strong></p><p>We work backwards from your target and date to the monthly amount you need today.</p><button type="button" data-go="goal">Try Goal</button></div><div class="tool"><h3>Life</h3><p><strong>See if your money will last through retirement.</strong></p><p>Four answers draw one curve: it rises while you save and falls while you spend. Add a home, car or college if you like.</p><button type="button" data-go="life">Try Life</button></div><div class="tool"><h3>SWP</h3><p><strong>Turn your savings into a regular income.</strong></p><p>Your money keeps earning while you withdraw. We show what is left, or when it runs out.</p><button type="button" data-go="swp">Try SWP</button></div><div class="tool"><h3>Compound</h3><p><strong>Invest once and leave it alone.</strong></p><p>Interest is added monthly, quarterly, half-yearly or yearly, and the next interest is earned on the bigger amount.</p><button type="button" data-go="ci">Try Compound</button></div></div></section>
+<section id="join"><div class="w"><div><h2>Keep your plan on track</h2><p class="sub">Leave your name and email to hear about new tools and get tips for reviewing your plan.</p>
+<details><summary>How your details are used</summary><p>Only your name and email are sent. The numbers you type into the calculator stay in your browser. Your details are not sold. We email you only if you tick the box. To be removed, reply to any email and ask.</p></details></div>
+<form id="jf" name="signup" method="POST" data-netlify="true" netlify-honeypot="website"><input type="hidden" name="form-name" value="signup"><p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<label class="t">Name<input id="j-name" name="name" autocomplete="name" maxlength="80" required></label>
+<label class="t">Email<input id="j-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<label class="ok"><input id="j-ok" name="consent" type="checkbox" value="yes" required><span>Yes, email me. I can stop at any time.</span></label>
+<button>Sign me up</button><p id="jm" role="status"></p><button type="button" id="jx" hidden>Download my Excel model</button></form></div></section>
+<div class="w"><div id="notes"><p id="how"></p><p>These are projections at a constant rate. Mutual fund returns go up and down and are not guaranteed. Tax, exit load and fund charges are not included.</p></div></div>
+<style>
+#gate{width:min(440px,calc(100vw - 32px));border:0;border-radius:20px;padding:24px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px #0a0336b3}
+#gate::backdrop{background:#12073dcc}
+#gate form{display:grid;gap:14px;margin:0}
+#gate label.l{display:block;color:var(--dim);font-size:15px}
+#gate .l input{display:block;width:100%;height:50px;margin-top:4px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);padding:2px 16px 0}
+#gate .c{display:flex;gap:12px;align-items:center;min-height:44px;font-size:16px}
+#gate .c input{width:22px;height:22px;flex:none;margin:0;accent-color:#5a35d6}
+#gate button{min-height:50px;border:0;border-radius:12px;padding:2px 20px 0;font-weight:700;background:var(--mari);color:#1e0c5c}
+#gate button.x{background:none;color:var(--dim);font-weight:500;min-height:44px}
+#gate button:disabled{opacity:.6}#gate .m{font-size:14px;color:var(--dim)}
+</style>
+<dialog id="gate" aria-labelledby="gt"><form id="gf" method="dialog"><h2 id="gt">Get your Excel model</h2><p>Enter your name and email, and the download starts.</p>
+<label class="l">Name<input id="g-name" name="name" autocomplete="name" maxlength="80" required></label>
+<label class="l">Email<input id="g-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<label class="c"><input id="g-ok" name="consent" type="checkbox" value="yes"><span>Also email me tips and new tools (optional)</span></label>
+<button id="gb">Download Excel</button><button type="button" class="x" id="gx">Not now</button>
+<p class="m">We save your name and email to see who finds this useful. We email you only if you tick the box.</p></form></dialog>
+<script>
+{
+/* ---- maths ---- */
+const FREQ=[[12,'Monthly'],[4,'Quarterly'],[2,'Half-yearly'],[1,'Yearly']];
+// Monthly growth factor that matches a yearly rate r% compounded m times a year
+const grow=(r,m)=>(1+r/100/m)**(m/12);
+const eff=(r,m)=>((1+r/100/m)**m-1)*100;
+function ci(s){
+  const rows=[];for(let y=1;y<=s.years;y++){const v=s.amt*(1+s.rate/100/s.comp)**(s.comp*y);rows.push({y,a:s.amt,v})}
+  return{rows,end:rows.at(-1).v,put:s.amt};
+}
+function sip(s){ // instalment at the start of each period
+  const g=grow(s.rate,s.comp),p=12/s.every,rows=[];let v=s.init,put=s.init;
+  for(let k=0;k<s.years*12;k++){
+    if(k%p===0){const x=s.amt*(1+s.step/100)**Math.floor(k/12);v+=x;put+=x}
+    v*=g;
+    if(k%12===11)rows.push({y:(k+1)/12,a:put,v});
+  }
+  return{rows,end:v,put};
+}
+function goal(s){ // instalment needed to reach the target
+  const n=s.years*12,G=grow(s.rate,s.comp)**n,T=s.amt*(1+s.infl/100)**s.years;
+  const need=Math.ceil(Math.max(0,(T-s.init*G)/sip({...s,init:0,amt:1}).end)-1e-6)||0;
+  return{...sip({...s,amt:need}),T,need,lump:T/G};
+}
+function swp(s,start){ // withdrawal at the end of each period
+  const g=grow(s.rate,s.comp),p=12/s.every,n=s.years*12,rows=[{y:0,a:0,v:start}];
+  let v=start,out=0,dry=0,K=0;
+  for(let k=1;k<=n;k++){
+    v*=g;K*=g;
+    if(k%p===0){
+      const f=(1+s.step/100)**Math.floor((k-1)/12),w=s.amt*f;K+=f;
+      const got=Math.min(v,w);out+=got;v-=got;
+      if(!dry&&v<.01&&w>0){v=0;dry=k}
+    }
+    if(k%12===0)rows.push({y:k/12,a:out,v});
+  }
+  return{rows,end:v,out,dry,short:dry>0&&dry<n,max:start*g**n/K};
+}
+function norm(s){ // keep ages in order: now, stop investing, retire, plan until
+  const c=(v,a,b)=>Math.min(b,Math.max(a,v)),age=c(s.age,0,99),ret=c(s.ret,age,100);
+  return{...s,age,ret,stop:c(s.stop,age,ret),till:c(s.till,ret+1,110)};
+}
+function life(q){ // month by month: invest, pay for events, grow, then withdraw after retiring
+  const s=norm(q),g1=grow(s.rate,s.comp),g2=grow(s.rate2,s.comp),n=(s.till-s.age)*12,up=y=>(1+s.infl/100)**y;
+  let v=s.init,put=s.init,putR=s.init,dry=-1,inn=0,out=0;const pts=[{y:0,v}],curve=[{y:0,v}],rows=[],short=[];
+  for(let k=0;k<n;k++){
+    const Y=Math.floor(k/12),a=s.age+Y;
+    if(k%12===0){
+      inn=out=0;let hit=0;
+      s.ev.forEach((e,i)=>{if(e.age===a&&e.cost>0){const c=e.cost*up(Y),pay=Math.min(v,c);if(c-pay>1)short.push({i,by:c-pay,Y});v-=pay;out+=pay;hit=1}});
+      if(hit)curve.push({y:Y,v});
+    }
+    if(a<s.stop){const x=s.amt*(1+s.step/100)**Y;v+=x;inn+=x;put+=x;putR+=x/up(Y)}
+    v*=a<s.ret?g1:g2;
+    if(a>=s.ret){const w=s.spend*up(Y),got=Math.min(v,w);v-=got;out+=got;if(dry<0&&w-got>.01){dry=k;v=0}}
+    if(k%12===11){pts.push({y:Y+1,v});curve.push({y:Y+1,v});rows.push({y:Y,inn,out,v})}
+  }
+  return{s,pts,curve,rows,short,put,putR,dry,end:v,dryAge:dry<0?null:s.age+Math.floor(dry/12),ok:dry<0&&!short.length,up};
+}
+function sipFor(q){ // smallest SIP that pays for everything until the last age
+  const s=norm(q),ok=x=>life({...s,amt:x}).ok;
+  if(ok(0))return 0;if(s.stop<=s.age||!ok(1e8))return null;
+  let a=0,b=1e8;while(b-a>.5){const m=(a+b)/2;ok(m)?b=m:a=m}
+  return Math.ceil(b/100)*100;
+}
+/* ---- state ---- */
+const DEF={tab:'sip',gap:1,
+ ci:{amt:100000,rate:7,comp:4,years:10,infl:6},
+ sip:{init:0,amt:10000,every:12,step:0,rate:12,comp:12,years:15,infl:6},
+ goal:{amt:10000000,init:0,every:12,step:0,rate:12,comp:12,years:15,infl:6},
+ swp:{src:'sip',own:5000000,amt:30000,every:12,step:0,rate:8,comp:12,years:25,infl:6},
+ life:{age:28,ret:60,stop:60,till:85,amt:15000,init:0,step:5,infl:6,rate:12,rate2:8,spend:50000,comp:12,ev:[]}};
+const TABS=['ci','sip','goal','swp','life'];
+const copy=o=>JSON.parse(JSON.stringify(o));
+let S={...copy(DEF),v:2};
+const load=d=>{if(!d)return;if(d.v!==2)d={...d,life:null};for(const t of TABS)for(const k in DEF[t])if(d[t]&&typeof d[t][k]===typeof DEF[t][k])S[t][k]=d[t][k];if(Array.isArray(d.life?.ev))S.life.ev=d.life.ev.slice(0,8).map(e=>({name:String(e?.name??'').slice(0,40),age:+e?.age||0,cost:+e?.cost||0}));else S.life.ev=copy(DEF.life.ev);if(TABS.includes(d.tab))S.tab=d.tab;if([1,2,3,5].includes(d.gap))S.gap=d.gap};
+const save=()=>{try{localStorage.setItem('calc1',JSON.stringify(S))}catch{}};
+/* ---- formatting ---- */
+const $=i=>document.getElementById(i);
+const nf=(n,d=0)=>n.toLocaleString('en-IN',{maximumFractionDigits:d});
+const cr=n=>'₹'+nf(n/1e7,n<1e9?2:0)+' Cr';
+const full=n=>n>=1e10?cr(n):'₹'+nf(Math.round(n));
+const brief=n=>n>=9999500?cr(n):n>=1e5?'₹'+nf(n/1e5,2)+' L':'₹'+nf(Math.round(n));
+const words=n=>n>=1e7?'₹'+nf(n/1e7,2)+' crore':n>=1e5?'₹'+nf(n/1e5,2)+' lakh':'';
+const about=n=>n>=1e7?'₹'+nf(n/1e7,1)+' crore':n>=1e5?'₹'+nf(n/1e5)+' lakh':'₹'+nf(Math.round(n/100)*100);
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const span=m=>[m>=12&&plural(Math.floor(m/12),'year'),m%12&&plural(m%12,'month')].filter(Boolean).join(' ');
+const PER={12:'a month',4:'a quarter',2:'every half-year',1:'a year'};
+/* ---- form ---- */
+const num=(k,l,max,o)=>({k,l,min:0,max,...o});
+const rate=l=>num('rate',l,50,{post:'%'}),yrs=num('years','Time period',50,{min:1,post:'years',int:1}),infl=num('infl','Inflation',30,{post:'%'}),step=l=>num('step',l,50,{post:'%'});
+const money=(k,l,o)=>num(k,l,1e10,{pre:'₹',wide:1,...o});
+const comp={k:'comp',l:'Interest compounded',seg:FREQ},often={sel:'every',opts:FREQ};
+const M=f=>({...f,more:1});
+const FORM={
+ ci:[money('amt','Amount invested'),rate('Interest rate'),yrs,comp,M({...infl,wide:1})],
+ sip:[money('amt','SIP instalment',often),money('init','Initial investment'),rate('Expected return'),yrs,comp,M(step('Raise SIP yearly')),M(infl)],
+ goal:[money('amt','I need'),{k:'note',note:"Enter what it costs now. We add inflation for you."},rate('Expected return'),yrs,{k:'every',l:'I will invest',opts:FREQ},money('init','Initial amount',{wide:0}),comp,M(step('Raise SIP yearly')),M(infl)],
+ swp:[{k:'src',l:'Start from',seg:[['sip','My SIP'],['ci','Compound'],['own','Own amount']]},money('own','Starting amount'),money('amt','Withdrawal',often),rate('Expected return'),yrs,comp,M(step('Raise yearly')),M(infl)]};
+const age=(k,l)=>num(k,l,110,{int:1});
+FORM.life=[age('age','Your age'),age('ret','Retire at'),money('amt','I invest monthly',{wide:0}),money('spend',"I'll spend monthly",{wide:0}),{k:'note',note:"For spending after you retire, enter what that life costs now. We add inflation for you."},{k:'ev',ev:1},
+ ...[money('init','Already saved'),step('Raise SIP yearly'),infl,num('rate','Return before retiring',50,{post:'%'}),num('rate2','Return after retiring',50,{post:'%'}),age('stop','Stop SIP at'),age('till','Plan until'),comp].map(M)];
+const PRE=[['Home',8,1000000],['Car',5,800000],['Wedding',4,1000000],['College',18,1500000],['Other',10,500000]];
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const events=()=>`<div class="f p wide" id="w-ev" role="group" aria-label="Big expenses"><p>${S.life.ev.length?"Enter what each costs now. We add inflation. Drag a label on the curve to change its age.":'Any big expenses ahead? Tap to add. (Optional)'}</p>${S.life.ev.map((e,i)=>`<section class="ev"><input id="i-ev${i}-name" data-ev="${i}" data-f="name" maxlength="40" aria-label="Expense name" value="${esc(e.name)}"><button type="button" data-del="${i}" aria-label="Remove ${esc(e.name)}">×</button><div>Age<input id="i-ev${i}-age" data-ev="${i}" data-f="age" inputmode="numeric" aria-label="Age" value="${e.age}">₹<input id="i-ev${i}-cost" data-ev="${i}" data-f="cost" inputmode="decimal" aria-label="Cost now" value="${nf(e.cost)}"></div></section>`).join('')}${S.life.ev.length<8?`<div class="chips">${PRE.map((p,i)=>`<button type="button" data-add="${i}">+ ${p[0]}</button>`).join('')}</div>`:''}</div>`;
+const show=(f,v)=>nf(v,f.pre?0:2);
+const pickr=(k,o,l,c)=>`<select id="i-${k}" data-k="${k}" class="${c}" aria-label="${l}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
+let more=false;
+function form(){
+  const s=S[S.tab];
+  const cell=f=>f.note?`<p class="note">${f.note}</p>`:f.ev?events():f.seg
+   ?`<div class="f p wide" id="w-${f.k}" role="group" aria-label="${f.l}"><p>${f.l}</p><div class="seg">${f.seg.map(([v,l])=>`<button type="button" data-k="${f.k}" data-v="${v}">${l}</button>`).join('')}</div>${f.k==='src'?'<p id="srch"></p>':''}</div>`
+   :f.opts&&!f.sel?`<div class="f p" id="w-${f.k}"><p>${f.l}</p>${pickr(f.k,f.opts,f.l,'full')}</div>`
+   :`<div class="f${f.wide?' wide':''}" id="w-${f.k}"><label for="i-${f.k}">${f.l}<span class="in">${f.pre?`<span>${f.pre}</span>`:''}<input id="i-${f.k}" data-k="${f.k}" inputmode="decimal" autocomplete="off">${f.post?`<span>${f.post}</span>`:''}</span></label>${f.sel?pickr(f.sel,f.opts,'How often',''):''}</div>`,F=FORM[S.tab];
+  $('card').innerHTML=F.filter(f=>!f.more).map(cell).join('')+`<details class="more"${more?' open':''}><summary><b>${S.tab==='life'?'Change assumptions':'More options'}</b><span id="asm"></span></summary><div class="in2">${F.filter(f=>f.more).map(cell).join('')}</div></details>`;
+  $('card').querySelector('.more').ontoggle=e=>{more=e.target.open};
+  $('card').querySelectorAll('input').forEach(e=>{const f=FORM[S.tab].find(x=>x.k===e.dataset.k);if(f)e.value=show(f,s[f.k])});
+  $('card').querySelectorAll('select').forEach(e=>e.value=s[e.dataset.k]);
+}
+/* ---- results ---- */
+let V={pts:[]},sel=-1,open=false;
+const startOf=()=>S.swp.src==='own'?S.swp.own:S.swp.src==='sip'?sip(S.sip).end:ci(S.ci).end;
+const run=(t,s)=>t==='ci'?ci(s):t==='sip'?sip(s):t==='goal'?goal(s):swp(s,startOf());
+const INTRO={ci:'<b>Compound.</b> Invest once and leave it to grow.',sip:'<b>SIP.</b> Invest every month and see what it becomes.',goal:'<b>Goal.</b> Find the SIP that reaches your target.',swp:'<b>SWP.</b> Draw a regular income from your savings.',life:'<b>Life.</b> Will your money last? Answer four questions.'};
+const asm=()=>{const t=S.tab,s=S[t];const p=v=>nf(v,2)+'%';$('intro').innerHTML=INTRO[t];$('asm').textContent=t==='life'?`Returns ${p(s.rate)}, then ${p(s.rate2)} once retired. Inflation ${p(s.infl)}. SIP raised ${p(s.step)} a year. Plan until ${s.till}.`:t==='ci'?`Inflation ${p(s.infl)}`:`${t==='swp'?'Withdrawal':'SIP'} raised ${p(s.step)} a year. Inflation ${p(s.infl)}.`};
+const tabs=()=>{
+  asm();$('cmpS').hidden=$('gap').hidden=true;
+  document.body.classList.toggle('life',S.tab==='life');
+  document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===S.tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  document.querySelectorAll('#card .seg button').forEach(b=>b.setAttribute('aria-pressed',String(S[S.tab][b.dataset.k])===b.dataset.v));
+  document.querySelectorAll('#gap button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.gap));
+};
+function drawLife(){
+  tabs();
+  const q=S.life,R=life(q),s=R.s,D=(v,y)=>v/R.up(y),N=s.till-s.age;
+  const conv=a=>a.map(p=>({y:p.y,v:D(p.v,p.y)}));
+  const at=i=>life({...q,rate:Math.max(0,s.rate+i),rate2:Math.max(0,s.rate2+i)});
+  const nm=i=>s.ev[i].name||'Expense',atRet=R.pts[s.ret-s.age].v,need=sipFor(q);
+  $('say').textContent=`Will your money last until ${s.till}?`;
+  const big=R.ok?'Yes':R.dry<0?'Almost':'No';$('big').textContent=big;
+  const less=need===null?' Try retiring later or spending less.':'';
+  $('real').innerHTML=R.ok?`You'll still have about <b>${about(D(R.end,N))}</b> left, if returns go to plan.`:R.dry<0?`It lasts, but it won't fully cover your big expenses.${less}`:`It runs out at <b>${R.dryAge}</b>, ${plural(s.till-R.dryAge,'year')} too early.${less}`;
+  $('fix').hidden=R.ok||need===null;$('fix').textContent=`Fix it: invest ${full(need||0)} a month`;$('fix').onclick=()=>{S.life.amt=need;form();draw()};
+  const warn=[];
+  if(['age','ret','stop','till'].some(k=>s[k]!==q[k]))warn.push(`Ages need to go in order, so this uses: now ${s.age}, stop SIP ${s.stop}, retire ${s.ret}, plan until ${s.till}.`);
+  for(const x of R.short)warn.push(`${nm(x.i)} at ${s.ev[x.i].age} is short by ${full(D(x.by,x.Y))}.`);
+  s.ev.forEach((e,i)=>{if(e.cost>0&&(e.age<s.age||e.age>=s.till))warn.push(`${nm(i)} is outside ages ${s.age} to ${s.till-1}, so it is not counted.`)});
+  $('warn').textContent=warn.join(' ');
+  $('mini').firstChild.textContent=`Lasts until ${s.till}?`;$('mini').lastChild.textContent=R.dry<0?big:`No, to ${R.dryAge}`;
+  $('split').innerHTML='';$('split').hidden=true;
+  $('facts').innerHTML=[[`By ${s.ret}, you'll have saved`,about(D(atRet,s.ret-s.age))],['Then you spend',about(s.spend)+' a month'],R.dry<0?[`At ${s.till}, you'll have left`,about(D(R.end,N))]:['Your money runs out at',`Age ${R.dryAge}`]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('fnote').textContent=s.infl?`Already adjusted for ${nf(s.infl,2)}% inflation.`:'';
+  V={pts:conv(R.pts),curve:conv(R.curve),lo:conv(R.curve),hi:conv(R.curve),w:1,T:0,life:{s,nm}};
+  $('key').innerHTML=`<span><i style="background:var(--mari)"></i>Your money</span>`;
+  $('svg').setAttribute('aria-label',`Your money from age ${s.age} to ${s.till}. ${R.dry<0?'It lasts.':'It runs out at '+R.dryAge+'.'} Use left and right arrow keys to read each age.`);
+  sel=-1;chart();
+  $('sth').textContent='Returns won\'t be the same every year. This is how long your money lasts if they average 2% lower or higher.';
+  $('stress').innerHTML=[-2,0,2].map(i=>{const x=i?at(i):R,a=x.dryAge??s.till,d='';
+    return`<div class="s${i?'':' me'}"><span>${i?i>0?'Better':'Worse':'Your plan'}</span><i style="width:${(a-s.age)/N*100}%"></i><span>${x.dryAge===null?`Lasts past ${s.till}`:`Until ${a}`}</span></div>`}).join('');
+  $('cmph').textContent='Money lasts';
+  $('cmp').tBodies[0].innerHTML=FREQ.map(([m,l])=>{const x=life({...q,comp:m});return`<tr class="${m===s.comp?'me':''}"><td>${l}</td><td>${nf(eff(s.rate,m),2)}%</td><td>${x.dryAge===null?'Past '+s.till:'To '+x.dryAge}</td></tr>`}).join('');
+  $('yr').tHead.innerHTML='<tr>'+['Age','Money in','Money out','Balance'].map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  $('yr').tBodies[0].innerHTML=R.rows.map(r=>`<tr><td>${s.age+r.y}</td><td>${brief(D(r.inn,r.y))}</td><td>${brief(D(r.out,r.y))}</td><td>${brief(D(r.v,r.y+1))}</td></tr>`).join('');
+  $('all').hidden=N<=10;$('yr').classList.toggle('cut',!open&&N>10);
+  $('all').textContent=open?'Show first 10 years':`Show all ${N} years`;
+  $('how').textContent='SIP goes in at the start of each month until you stop. Spending comes out at the end of each month after you retire, and rises with inflation once a year. Each big expense is paid at the start of the year you reach that age, at its inflated price. The amounts filled in are examples, so replace them with yours.';
+  save();
+}
+function draw(){
+  if(S.tab==='life'){drawLife();return}
+  document.body.classList.remove('life');asm();$('cmpS').hidden=$('gap').hidden=$('split').hidden=false;$('fix').hidden=true;
+  $('split').hidden=false;$('warn').textContent=$('fnote').textContent='';
+  const t=S.tab,s=S[t],R=run(t,s),w=t==='swp',T=plural(s.years,'year'),per=PER[s.every];
+  const first=y=>({y:0,a:t==='ci'?s.amt:s.init,v:t==='ci'?s.amt:s.init}),line=x=>w?x.rows:[first(),...x.rows];
+  const at=r=>t==='goal'?sip({...s,amt:R.need,rate:r}):run(t,{...s,rate:r}); // same plan at another return
+  const now=(v,y)=>v/(1+s.infl/100)**y;
+  document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  document.querySelectorAll('#card .seg button').forEach(b=>b.setAttribute('aria-pressed',String(s[b.dataset.k])===b.dataset.v));
+  const sw=c=>`<i style="background:var(--${c})"></i>`;
+  let facts,say,big,real='',split;
+  if(w){
+    const st=startOf(),wait=s.src==='own'?0:S[s.src].years;
+    $('w-own').hidden=s.src!=='own';
+    $('srch').textContent=s.src==='own'?'':`Uses ${full(st)} from your ${s.src==='sip'?'SIP':'Compound'} tab, after ${plural(wait,'year')}.`;
+    say=R.short?`Withdrawing ${full(s.amt)} ${per}, your ${full(st)} runs out after`:`After withdrawing ${full(s.amt)} ${per} for ${T}, you still have`;
+    big=R.short?span(R.dry):full(R.end);
+    const lastM=R.dry||s.years*12,last=s.amt*(1+s.step/100)**Math.floor((lastM-1)/12);
+    if(s.infl&&!R.short)real=`After ${nf(s.infl,2)}% inflation${wait?` over all ${wait+s.years} years`:''}: <b>${full(now(R.end,wait+s.years))}</b>`;
+    split=[['lav',R.out],['mari',R.end]];
+    facts=[[sw('lav')+'Total withdrawn',full(R.out)],[sw('mari')+'Money left',full(R.end)],[`Most you can take ${per} for ${T}`,full(Math.floor(R.max))],['Growth earned',full(R.out+R.end-st)]];
+    if(s.infl)facts.push([`Last withdrawal after inflation`,full(now(last,wait+lastM/12))]);
+  }else{
+    split=[['lav',R.put],['mari',R.end-R.put]];
+    facts=[[sw('lav')+(t==='goal'?'You invest in total':'You invest'),full(R.put)],[sw('mari')+(t==='ci'?'Interest earned':'Growth earned'),full(R.end-R.put)]];
+    if(t==='goal'){
+      say=R.need?`For something that costs ${words(s.amt)||full(s.amt)} now, in ${T} at ${nf(s.rate,2)}%, invest this much ${per}${s.step?' to start':''}`:`Your initial amount alone covers it in ${T}. SIP needed:`;
+      big=full(R.need);
+      facts.push(['Or invest once, today',full(Math.ceil(R.lump))]);
+      if(s.infl)real=`With ${nf(s.infl,2)}% inflation, it will cost <b>${about(R.T)}</b> by then.`;
+    }else{
+      say=t==='ci'?`${full(s.amt)} at ${nf(s.rate,2)}% for ${T} becomes`:`${s.init?full(s.init)+' now plus ':''}${full(s.amt)} ${per} at ${nf(s.rate,2)}% for ${T} becomes`;
+      big=full(R.end);
+      facts.push(['Money multiplied',(R.put?nf(R.end/R.put,2):0)+' times']);
+      if(s.infl)real=`After ${nf(s.infl,2)}% inflation: <b>${full(now(R.end,s.years))}</b>`;
+    }
+  }
+  $('say').textContent=say;$('big').textContent=big;const W=!(w&&R.short)&&words(t==='goal'?R.need:R.end);$('real').innerHTML=(W?`That's ${W}. `:'')+real;
+  $('mini').firstChild.textContent={ci:'Final value',sip:'Final value',goal:'SIP needed',swp:R.short?'Runs out after':'Money left'}[t];$('mini').lastChild.textContent=big;
+  $('split').innerHTML=split.map(([c,v])=>`<i style="flex:${Math.max(0,v)/(split[0][1]+split[1][1]||1)} 0 0;background:var(--${c})"></i>`).join('');
+  $('facts').innerHTML=facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const loR=Math.max(0,s.rate-S.gap),hiR=s.rate+S.gap;
+  V={pts:line(R),lo:line(at(loR)),hi:line(at(hiR)),w,T:t==='goal'?R.T:0};
+  $('key').innerHTML=`<span>${sw('mari')}${w?'Money left':'Value'}</span>${w?'':`<span>${sw('lav')}Invested</span>`}<span><i style="background:#ffb72859"></i>At ${nf(loR,2)}% to ${nf(hiR,2)}%</span>`;
+  $('svg').setAttribute('aria-label',`${w?'Money left':'Value'} over ${T}, ending at ${full(R.end)}. Use left and right arrow keys to read each year.`);
+  sel=-1;chart();
+  // stress test
+  $('sth').textContent={ci:'Your final value if the rate changes.',sip:'Your final value if the market does better or worse than you expect.',goal:`Where you land if you invest ${full(R.need||0)} ${per} but returns differ from your plan.`,swp:'What is left if returns differ while you withdraw. The starting amount stays the same.'}[t];
+  document.querySelectorAll('#gap button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.gap));
+  const ends=x=>`Ends ${Math.floor(x.dry/12)}y ${x.dry%12}m`,base=t==='goal'?R.T:R.end;
+  const st=[-2,-1,0,1,2].map(i=>[i,+(s.rate+i*S.gap).toFixed(4)]).filter(([,r])=>r>=0).map(([i,r])=>[i,r,at(r)]),mx=Math.max(1,...st.map(x=>x[2].end));
+  $('stress').innerHTML=st.map(([i,r,x])=>{const d=x.end-base;
+    return`<div class="s${i?'':' me'}"><span>${nf(r,2)}%</span><i style="width:${x.end/mx*100}%"></i><span>${w&&x.short?ends(x):brief(x.end)}</span><span>${!i&&(t!=='goal'||R.need)?(t==='goal'?'On target':'Your plan'):w&&x.short?'Runs out':Math.abs(d)<100?'Same':(d>0?'+':'−')+brief(Math.abs(d))}</span></div>`}).join('');
+  // compounding comparison
+  $('cmph').textContent=w?'Money left':t==='goal'?'SIP needed':'Final value';
+  $('cmp').tBodies[0].innerHTML=FREQ.map(([m,l])=>{const x=run(t,{...s,comp:m});return`<tr class="${m===s.comp?'me':''}"><td>${l}</td><td>${nf(eff(s.rate,m),2)}%</td><td>${w&&x.short?ends(x):t==='goal'?full(x.need):brief(x.end)}</td></tr>`}).join('');
+  // yearly table
+  const s0=R.rows[0].v,Y=R.rows.filter(r=>r.y);
+  $('yr').tHead.innerHTML='<tr>'+(w?['Year','Withdrawn','Growth','Left']:['Year','Invested','Growth','Value']).map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  $('yr').tBodies[0].innerHTML=Y.map(r=>`<tr><td>${r.y}</td><td>${brief(r.a)}</td><td>${brief(Math.max(0,w?r.a+r.v-s0:r.v-r.a))}</td><td>${brief(r.v)}</td></tr>`).join('');
+  $('all').hidden=Y.length<=10;$('yr').classList.toggle('cut',!open&&Y.length>10);
+  $('all').textContent=open?'Show first 10 years':`Show all ${Y.length} years`;
+  $('how').textContent={ci:'Formula: amount × (1 + rate ÷ n)^(n × years), where n is how many times interest is added in a year.',
+   sip:'The initial investment goes in on day one. Each instalment is counted at the start of its period. When instalments fall between compounding dates, they grow at the equivalent monthly rate. Invested and growth figures are running totals.',
+   goal:'The SIP needed is rounded up to the next rupee. The initial amount goes in on day one, and each instalment is counted at the start of its period.',
+   swp:'Each withdrawal is counted at the end of its period. Between compounding dates, the money grows at the equivalent monthly rate. Withdrawn and growth figures are running totals.'}[t];
+  save();
+}
+/* ---- chart ---- */
+let X=y=>y;
+function chart(){
+  const P=V.pts;if(!P.length)return;
+  const svg=$('svg'),W=svg.clientWidth,H=svg.clientHeight,L=V.life,C=V.curve||P,b=L?50:26,r=8,n=P.at(-1).y;if(!W)return;
+  const top=Math.max(1,V.T,...V.hi.map(p=>p.v),...P.map(p=>Math.max(p.v,V.w?0:p.a))),raw=top/4,e=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(x=>x*e>=raw)*e,max=Math.max(top*(L?L.s.ev.length?1.55:1.16:1.04),st);
+  X=y=>r+y/n*(W-2*r);const yy=v=>H-b-v/max*(H-b-16);
+  const path=(q,k)=>q.map((p,i)=>(i?'L':'M')+X(p.y).toFixed(1)+' '+yy(p[k]).toFixed(1)).join(''),area=(q,k)=>path(q,k)+`L${X(n)} ${yy(0)}L${X(0)} ${yy(0)}Z`;
+  let g='',lb='';for(let v=st;v<=max;v+=st)g+=`<path d="M0 ${yy(v)}H${W}" stroke="#ffffff1f"/>`,lb+=`<text x="0" y="${yy(v)-5}" stroke="#2b1479" stroke-opacity=".75" stroke-width="4" paint-order="stroke">${brief(v)}</text>`;
+  const gap=[1,2,5,10].find(k=>n/k*34<=W-50)||10;let x='';for(let y=0;y<=n;y+=gap)if(y===0||y>0&&n-y>=gap*.6||y===n)x+=`<text x="${X(y)}" y="${H-b+21}" text-anchor="${y===0?'start':y===n?'end':'middle'}">${y}</text>`;
+  if(n%gap)x+=`<text x="${X(n)}" y="${H-b+21}" text-anchor="end">${n}</text>`;
+  const band=path(V.hi,'v')+[...V.lo].reverse().map(p=>'L'+X(p.y).toFixed(1)+' '+yy(p.v).toFixed(1)).join('')+'Z',end=P.at(-1);
+  if(L){const k=L.s.ret-L.s.age,hal='stroke="#2b1479" stroke-width="5" paint-order="stroke" style="fill:#fff;font-size:16px;font-weight:600"',tx=(y,t,up)=>{const u=X(y),v=yy(P[y].v)-up,h=t.length*4.2;return`<text x="${Math.min(W-h,Math.max(h,u))}" y="${Math.max(14,v)}" text-anchor="middle" ${hal}>${t}</text>`};
+    g='';lb=P[k].v>1?tx(k,about(P[k].v),12):''}
+  const phases=()=>[[0,L.s.stop,'Saving','#9a86f5'],[L.s.stop,L.s.ret,'Growing','#6a4fe0'],[L.s.ret,L.s.till,'Spending','#ffb728']].map(([a,z,t,c])=>{a=Math.max(a,L.s.age);if(z<=a)return'';const u=X(a-L.s.age),w=X(z-L.s.age)-u-2;return`<rect x="${u}" y="${H-22}" width="${Math.max(1,w)}" height="20" rx="5" fill="${c}"/>${w>t.length*7.4+6?`<text x="${u+w/2}" y="${H-7}" text-anchor="middle" style="fill:${c==='#6a4fe0'?'#fff':'#1e0c5c'};font-weight:600">${t}</text>`:''}`}).join('');
+  let pins='';if(L){const used=[];L.s.ev.map((e,i)=>({e,i})).filter(({e})=>e.age>=L.s.age&&e.age<L.s.till).sort((a,z)=>a.e.age-z.e.age).forEach(({e,i})=>{
+    let t=L.nm(i);if(t.length>20)t=t.slice(0,19)+'…';const w=t.length*7.2+22,u=X(e.age-L.s.age),l=Math.min(W-w,Math.max(0,u-w/2));let row=0;while(used.some(o=>o.row===row&&l<o.r+5&&l+w>o.l-5))row++;used.push({row,l,r:l+w});
+    const y=2+row*31;pins+=`<g class="pin" data-pin="${i}"><path d="M${u} ${y+13}V${yy(0)}" stroke="#fff" stroke-opacity=".7" stroke-dasharray="3 4"/><rect x="${Math.min(l,u-22)}" y="${y-8}" width="${Math.max(w,44)}" height="42" fill="transparent"/><rect x="${l}" y="${y}" width="${w}" height="26" rx="8" fill="#fff"/><text x="${l+w/2}" y="${y+18}" text-anchor="middle" style="fill:#1d1040;font-weight:600">${esc(t)}</text></g>`})}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb728" stop-opacity=".5"/><stop offset="1" stop-color="#ffb728" stop-opacity=".04"/></linearGradient></defs>
+<path d="${area(C,'v')}" fill="url(#gr)"/><path d="${band}" fill="#ffb728" fill-opacity=".28"/>${V.w?'':`<path d="${area(P,'a')}" fill="#7d66e6"/><path d="${path(P,'a')}" fill="none" stroke="#c0b2ff" stroke-width="2"/>`}${g}
+<path d="M0 ${yy(0)}H${W}" stroke="#ffffff59"/>${L?x.replace(/>(\d+)</g,(m,y)=>'>'+(y==='0'?'Age ':'')+(+y+L.s.age)+'<')+phases():x.replace('>0<','>0<')}
+${V.T?`<path d="M0 ${yy(V.T)}H${W}" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${W*.42}" y="${yy(V.T)-6}" text-anchor="middle" style="fill:#fff">Goal ${brief(V.T)}</text>`:''}
+<path d="${path(C,'v')}" fill="none" stroke="#ffb728" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${lb}
+<path id="cx" stroke="#fff" stroke-opacity=".6"/><circle id="dot" r="6.5" fill="#ffb728" stroke="#2b1479" stroke-width="3" cx="${X(end.y)}" cy="${yy(end.v)}"/>${pins}`;
+  V.yy=yy;V.H=H;V.W=W;mark();
+}
+function mark(){
+  const tip=$('tip'),p=V.pts[sel];tip.hidden=!p;
+  const q=p||V.pts.at(-1),x=X(q.y);
+  $('dot').setAttribute('cx',x);$('dot').setAttribute('cy',V.yy(q.v));
+  $('cx').setAttribute('d',p?`M${x} 0V${V.yy(0)}`:'');
+  if(!p)return;
+  tip.innerHTML=`${V.life?'Age '+(p.y+V.life.s.age):p.y?'Year '+p.y:'Start'}<b>${full(p.v)}</b>${V.life?'':V.w?full(p.a)+' withdrawn':full(p.a)+' invested'}`;
+  const tw=tip.offsetWidth;tip.style.left=(x+14+tw>V.W?Math.max(0,x-14-tw):x+14)+'px';
+}
+const pick=e=>{const b=$('svg').getBoundingClientRect(),n=V.pts.length-1;sel=Math.min(n,Math.max(0,Math.round((e.clientX-b.left-8)/(b.width-16)*n)));mark()};
+const off=()=>{sel=-1;mark()};
+let drag=-1;
+const pull=e=>{const b=$('svg').getBoundingClientRect(),s=V.life.s,a=Math.min(s.till-1,Math.max(s.age,s.age+Math.round((e.clientX-b.left-8)/(b.width-16)*(s.till-s.age)))),x=S.life.ev[drag];if(x&&x.age!==a){x.age=a;$(`i-ev${drag}-age`).value=a;draw()}};
+$('svg').onpointerdown=e=>{const p=e.target.closest('.pin');if(p&&V.life){drag=+p.dataset.pin;e.preventDefault();$('svg').setPointerCapture(e.pointerId);off()}else pick(e)};
+$('svg').onpointermove=e=>drag<0?(e.target.closest('.pin')?off():pick(e)):pull(e);
+$('svg').onpointerup=$('svg').onpointercancel=()=>{drag=-1};
+$('svg').onpointerleave=off;$('svg').onblur=off;
+$('svg').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=V.pts.length;sel=Math.min(n-1,Math.max(0,(sel<0?n-1:sel)+d));mark()};
+const ro=new ResizeObserver(()=>chart());ro.observe($('svg'));
+const io=new IntersectionObserver(([e])=>$('mini').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0));io.observe($('big'));
+/* ---- events ---- */
+const go=t=>{S.tab=t;form();draw()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const t=TABS[(TABS.indexOf(S.tab)+d+TABS.length)%TABS.length];go(t);$('t-'+t).focus()};
+$('reset').onclick=()=>{S[S.tab]={...copy(DEF[S.tab]),infl:S[S.tab].infl};form();draw()};
+$('card').onclick=e=>{
+  const x=e.target.closest('[data-del],[data-add]');
+  if(x){if(x.dataset.add){const [name,y,cost]=PRE[x.dataset.add];S.life.ev.push({name,age:Math.min(109,S.life.age+y),cost})}else S.life.ev.splice(+x.dataset.del,1);form();draw();$(x.dataset.add?`i-ev${S.life.ev.length-1}-cost`:'w-ev').focus?.();return}
+  const b=e.target.closest('.seg button');if(!b)return;const v=b.dataset.v;S[S.tab][b.dataset.k]=isNaN(v)?v:+v;draw()};
+$('gap').onclick=e=>{const b=e.target.closest('button');if(b){S.gap=+b.dataset.v;draw()}};
+$('all').onclick=()=>{open=!open;draw()};
+$('card').oninput=e=>{
+  const k=e.target.dataset.k;
+  if(e.target.dataset.ev){const x=S.life.ev[e.target.dataset.ev],k=e.target.dataset.f,t=e.target.value;x[k]=k==='name'?t:Math.min(k==='age'?110:1e10,Math.round(parseFloat(t.replace(/[^\d.]/g,''))||0));draw();return}
+  if(e.target.tagName==='SELECT'){S[S.tab][k]=+e.target.value;draw();return}
+  const f=FORM[S.tab].find(x=>x.k===k);if(!f)return;
+  let v=parseFloat(e.target.value.replace(/[^\d.]/g,''))||0;
+  v=Math.min(f.max,Math.max(f.min,f.int?Math.round(v):v));
+  if(S.tab==='life'&&k==='ret'&&S.life.stop>=S.life.ret){S.life.stop=v;$('i-stop').value=v} // SIP runs until retirement unless changed
+  if(k==='infl')for(const t of TABS)S[t].infl=v;else S[S.tab][k]=v; // one inflation rate for all tabs
+  draw();
+};
+$('card').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()});
+$('card').addEventListener('focusout',e=>{if(e.target.dataset?.f==='cost')e.target.value=nf(S.life.ev[e.target.dataset.ev]?.cost??0);const f=FORM[S.tab].find(x=>x.k===e.target.dataset?.k);if(f&&e.target.tagName==='INPUT')e.target.value=show(f,S[S.tab][f.k])});
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()});
+/* ---- sign-up (Netlify Forms) ---- */
+const NOTE='';
+const post=async d=>{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()});if(!r.ok)throw 0};
+let known=false;try{known=localStorage.getItem('aheadly-in')==='1'}catch{}
+const remember=()=>{known=true;try{localStorage.setItem('aheadly-in','1')}catch{}};
+$('jf').onsubmit=async e=>{
+  e.preventDefault();const f=e.target,b=f.querySelector('button'),m=$('jm');b.disabled=true;m.textContent='Sending…';
+  try{await post(new FormData(f));f.reset();remember();m.textContent="Thank you. You're on the list. Want your plan in Excel?"+NOTE;$('jx').hidden=false}
+  catch{m.textContent='That did not go through. Please try again in a minute.'}
+  b.disabled=false;
+};
+
+if(matchMedia('(min-width:900px)').matches)document.querySelectorAll('.fold').forEach(d=>d.open=true);
+$('about').onclick=e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);scrollTo(0,0)}};
+/* ---- excel model: real formulas, plus saved values so previews show numbers ---- */
+const col=i=>String.fromCharCode(65+i),xe=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+// style ids: 0 plain 1 title 2 header 3 label 4 money 5 percent 6 whole 7-9 same three as inputs 10 result money 11 note 12 result text 13 input text
+const cell=(c,r,x)=>{
+  if(x==null)return'';const st=` s="${x.s||0}"`,at=`<c r="${col(c)}${r}"${st}`;
+  if(x.f!=null)return typeof x.v==='number'?`${at}><f>${xe(x.f)}</f><v>${x.v}</v></c>`:`${at} t="str"><f>${xe(x.f)}</f><v>${xe(x.v)}</v></c>`;
+  return typeof x.v==='number'?`${at}><v>${x.v}</v></c>`:`${at} t="inlineStr"><is><t xml:space="preserve">${xe(x.v)}</t></is></c>`;
+};
+function sheet(rows,o){
+  return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"${o.grid?'':' showGridLines="0"'}>${o.freeze?`<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>`:''}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="16"/><cols>${o.w.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,i)=>r&&r.length?`<row r="${i+1}">${r.map((x,c)=>cell(c,i+1,x)).join('')}</row>`:'').join('')}</sheetData>${o.dv?`<dataValidations count="${o.dv.length}">${o.dv.map(([ref,l])=>`<dataValidation type="list" allowBlank="0" showErrorMessage="1" sqref="${ref}"><formula1>"${l}"</formula1></dataValidation>`).join('')}</dataValidations>`:''}</worksheet>`;
+}
+function model(t){
+  const L=t==='life',s=L?norm(S.life):S[t],pay=t==='swp',P=[],at={},dv=[];
+  const start=pay?startOf():0,wait=pay&&s.src!=='own'?S[s.src].years:0;
+  const put=(id,l,x,n)=>{P.push([{v:l,s:3},x,n?{v:n,s:11}:null]);if(id)at[id]=`Plan!$B$${P.length}`;return P.length};
+  const inp=(id,l,v,st,n,list)=>{const r=put(id,l,{v,s:st},n);if(list)dv.push([`B${r}`,list])};
+  const times='12 = monthly, 4 = quarterly, 2 = half-yearly, 1 = yearly';
+  const NAME={ci:'Compound interest',sip:'SIP',goal:'Goal',swp:'SWP',life:'Life'}[t];
+  P.push([{v:`Aheadly ${NAME} plan`,s:1}],[{v:'Change any yellow cell. Everything else recalculates.',s:11}],[],[{v:'Your numbers',s:2},{v:'',s:2},{v:'Notes',s:2}]);
+  if(L){
+    inp('age','Your age now',s.age,9);inp('ret','Retire at age',s.ret,9);inp('stop','Stop SIP at age',s.stop,9,'Not later than the retirement age');inp('till','Plan until age',s.till,9);
+    inp('init','Already saved',s.init,7);inp('amt','Monthly SIP',s.amt,7);inp('step','Raise SIP each year by',s.step/100,8);inp('spend','Monthly spending after retiring',s.spend,7,"What it costs now. Inflation is added every year.");
+    inp('infl','Inflation',s.infl/100,8);inp('rate','Yearly return before retiring',s.rate/100,8);inp('rate2','Yearly return after retiring',s.rate2/100,8);inp('comp','Times compounded a year',s.comp,9,times,'12,4,2,1');
+  }else{
+    if(t==='ci')inp('init','Amount invested',s.amt,7);
+    if(t==='sip'){inp('init','Initial investment',s.init,7);inp('amt','SIP instalment',s.amt,7)}
+    if(t==='goal'){inp('goal','What it costs now',s.amt,7,'Inflation is added below');inp('init','Initial amount',s.init,7)}
+    if(pay){inp('init','Starting amount',start,7);inp('amt','Withdrawal',s.amt,7);inp('wait','Years before withdrawals begin',wait,9,"Only used for the after-inflation figure")}
+    if(t!=='ci'){inp('every',pay?'Withdrawals a year':'Instalments a year',s.every,9,times,'12,4,2,1');inp('step',pay?'Raise withdrawal each year by':'Raise SIP each year by',s.step/100,8)}
+    inp('rate',t==='ci'?'Yearly interest rate':'Yearly return',s.rate/100,8);inp('comp','Times compounded a year',s.comp,9,times,'12,4,2,1');inp('years','Years',s.years,9,'Whole years, up to 50');inp('infl','Inflation',s.infl/100,8);
+  }
+  const N=L?(s.till-s.age)*12:s.years*12,max=L?Math.max(N,900):600,last=max+1;
+  const g1=grow(s.rate,s.comp)-1,g2=L?grow(s.rate2,s.comp)-1:g1,inf=1+s.infl/100;
+  const gf=r=>`(1+${at[r]}/${at.comp})^(${at.comp}/12)-1`;
+  P.push([],[{v:'Worked out for you',s:2},{v:'',s:2},{v:'',s:2}]);
+  put('n','Months in the plan',{f:L?`(${at.till}-${at.age})*12`:`${at.years}*12`,v:N,s:6});
+  put('g','Monthly growth'+(L?' before retiring':''),{f:gf('rate'),v:g1,s:14});
+  if(L)put('g2','Monthly growth after retiring',{f:gf('rate2'),v:g2,s:14});
+  // monthly columns
+  const H=['Month','Year',...(L?['Age']:[]),'Opening',...(t==='ci'?[]:pay?[]:['Invested']),...(L?['Big expenses']:[]),'Growth',...(pay||L?['Payout']:[]),'Closing',...(t==='goal'?['Value of a ₹1 SIP']:[])];
+  const c={};H.forEach((h,i)=>c[h]=col(i));const M=h=>`Monthly!$${c[h]}$2:$${c[h]}$${last}`;
+  let need=0;
+  if(t==='goal'){const G=goal(s);need=G.need;
+    put('T','Cost on that date, with inflation',{f:`${at.goal}*(1+${at.infl})^${at.years}`,v:G.T,s:4});
+    put('amt','SIP needed',{f:`ROUNDUP(MAX(0,(${at.T}-${at.init}*(1+${at.g})^${at.n})/INDEX(${M('Value of a ₹1 SIP')},${at.n})-0.000001),0)`,v:need,s:10});}
+  const evAt=P.length+(L?14:12);let ER='',EC='';
+  if(L){ER=`Plan!$B$${evAt+2}:$B$${evAt+9}`;EC=`Plan!$C$${evAt+2}:$C$${evAt+9}`}
+  const rows=[H.map(v=>({v,s:2}))],sums={inv:0,ev:0,gr:0,pay:0},yr=[];let v=0,unit=0,full0=0;
+  const every=L?12:s.every||12,q=12/every,plan=t==='goal'?need:s.amt;
+  for(let k=1;k<=max;k++){
+    const r=k+1,on=k<=N,y=Math.ceil(k/12),a=L?s.age+y-1:0,o=k===1?(t==='ci'?s.amt:pay?start:s.init):v,x={};
+    const blank=f=>`IF(A${r}="","",${f})`,cellv=(h,f,val,st)=>x[h]={f:blank(f),v:on?val:'',s:st};
+    x.Month={f:`IF(${k}>${at.n},"",${k})`,v:on?k:'',s:6};
+    cellv('Year',`INT((A${r}-1)/12)+1`,y,6);const yi=`(${c.Year}${r}-1)`;
+    if(L)cellv('Age',`${at.age}+${yi}`,a,6);
+    cellv('Opening',k===1?at.init:`${c.Closing}${r-1}`,o,4);
+    let inv=0,ev=0,gr=0,w=0;
+    if(c.Invested){inv=L?(a<s.stop?s.amt*(1+s.step/100)**(y-1):0):(k-1)%q===0?plan*(1+s.step/100)**(y-1):0;
+      cellv('Invested',L?`IF(${c.Age}${r}<${at.stop},${at.amt}*(1+${at.step})^${yi},0)`:`IF(MOD(A${r}-1,12/${at.every})=0,${at.amt}*(1+${at.step})^${yi},0)`,inv,4)}
+    if(L){if((k-1)%12===0){const cost=s.ev.reduce((z,e)=>z+(e.age===a?e.cost:0),0)*inf**(y-1);ev=Math.min(o,cost)}
+      cellv('Big expenses',`IF(MOD(A${r}-1,12)=0,MIN(${c.Opening}${r},SUMIF(${ER},${c.Age}${r},${EC})*(1+${at.infl})^${yi}),0)`,ev,4)}
+    const base=o+inv-ev,bf=`(${c.Opening}${r}${c.Invested?`+${c.Invested}${r}`:''}${L?`-${c['Big expenses']}${r}`:''})`,g=L&&a>=s.ret?g2:g1;
+    gr=base*g;cellv('Growth',`${bf}*${L?`IF(${c.Age}${r}<${at.ret},${at.g},${at.g2})`:at.g}`,gr,4);
+    if(c.Payout){const want=L?(a>=s.ret?s.spend*inf**(y-1):0):k%q===0?s.amt*(1+s.step/100)**(y-1):0;w=Math.min(base+gr,want);
+      cellv('Payout',`MIN(${bf}+${c.Growth}${r},${L?`IF(${c.Age}${r}>=${at.ret},${at.spend}*(1+${at.infl})^${yi},0)`:`IF(MOD(A${r},12/${at.every})=0,${at.amt}*(1+${at.step})^${yi},0)`})`,w,4)}
+    const end=base+gr-w;cellv('Closing',`${bf}+${c.Growth}${r}${c.Payout?`-${c.Payout}${r}`:''}`,end,4);
+    if(t==='goal'){unit=(unit+((k-1)%q===0?(1+s.step/100)**(y-1):0))*(1+g1);cellv('Value of a ₹1 SIP',`(${k===1?'0':`${c['Value of a ₹1 SIP']}${r-1}`}+IF(MOD(A${r}-1,12/${at.every})=0,(1+${at.step})^${yi},0))*(1+${at.g})`,unit,15)}
+    if(on){v=end;if(end>.5)full0++;sums.inv+=inv;sums.ev+=ev;sums.gr+=gr;sums.pay+=w;const Y=yr[y]=yr[y]||{i:0,e:0,g:0,p:0};Y.i+=inv;Y.e+=ev;Y.g+=gr;Y.p+=w;Y.c=end}
+    rows.push(H.map(h=>x[h]));
+  }
+  // results
+  const init=t==='ci'?s.amt:pay?start:s.init,yrsN=N/12;
+  P.push([],[{v:'Results',s:2},{v:'',s:2},{v:'',s:2}]);
+  put('end',pay||L?'Money left at the end':'Final value',{f:`INDEX(${M('Closing')},${at.n})`,v,s:10});
+  put('','After inflation',{f:`${at.end}/(1+${at.infl})^(${at.n}/12${pay?`+${at.wait}`:''})`,v:v/inf**(yrsN+wait),s:10});
+  put('',pay?'Starting amount':'Total invested',{f:`${at.init}${c.Invested?`+SUM(${M('Invested')})`:''}`,v:init+sums.inv,s:10});
+  put('','Growth earned',{f:`SUM(${M('Growth')})`,v:sums.gr,s:10});
+  if(L)put('','Paid for big expenses',{f:`SUM(${M('Big expenses')})`,v:sums.ev,s:10});
+  if(c.Payout){put('','Total payouts',{f:`SUM(${M('Payout')})`,v:sums.pay,s:10});
+    const cnt=`COUNTIF(${M('Closing')},">0.5")`,ok=v>.5,yy=Math.floor((full0+1)/12),mm=(full0+1)%12;
+    put('','How long it lasts',L?{f:`IF(${at.end}>0.5,"Past age "&${at.till},"Runs out at age "&(${at.age}+INT(${cnt}/12)))`,v:ok?`Past age ${s.till}`:`Runs out at age ${s.age+Math.floor(full0/12)}`,s:12}:{f:`IF(${at.end}>0.5,"The whole plan","Runs out after "&INT((${cnt}+1)/12)&" years "&MOD(${cnt}+1,12)&" months")`,v:ok?'The whole plan':`Runs out after ${yy} years ${mm} months`,s:12})}
+  if(L){while(P.length<evAt-1)P.push([]);P.push([{v:'Big expenses',s:2},{v:'Age',s:2},{v:'Cost now',s:2}],[{v:'Paid at the start of the year you reach that age',s:11}]);
+    for(let i=0;i<8;i++){const e=s.ev[i];P.push([{v:e?e.name||'Expense':'',s:13},e?{v:e.age,s:9}:{v:'',s:9},e?{v:e.cost,s:7}:{v:'',s:7}])}}
+  P.push([],[{v:'Estimates at a steady return. Real returns go up and down and are not guaranteed. Tax, exit load and fund charges are not included.',s:11}],[{v:'Made with Aheadly',s:11}]);
+  // yearly
+  const YH=[L?'Age':'Year',...(c.Invested?['Invested']:[]),...(L?['Big expenses']:[]),'Growth',...(c.Payout?['Payout']:[]),'Closing','Closing after inflation'],Yr=[YH.map(v=>({v,s:2}))],key={Invested:'i','Big expenses':'e',Growth:'g',Payout:'p'};
+  for(let y=1;y<=max/12;y++){const r=y+1,on=y<=yrsN,D=yr[y],no=f=>`IF(${y}>${at.n}/12,"",${f})`;
+    Yr.push(YH.map((h,i)=>i===0?{f:no(L?`${at.age}+${y-1}`:y),v:on?(L?s.age+y-1:y):'',s:6}:h==='Closing'?{f:no(`INDEX(${M('Closing')},${y*12})`),v:on?D.c:'',s:4}:h.startsWith('Closing after')?{f:no(`${col(i-1)}${r}/(1+${at.infl})^(${y}${pay?`+${at.wait}`:''})`),v:on?D.c/inf**(y+wait):'',s:4}:{f:no(`SUMIF(${M('Year')},${y},${M(h)})`),v:on?D[key[h]]:'',s:4}))}
+  return{plan:sheet(P,{w:[36,24,52],dv}),year:sheet(Yr,{w:[9,...YH.slice(1).map(()=>20)],freeze:1,grid:1}),month:sheet(rows,{w:H.map((h,i)=>i<2||h==='Age'?9:19),freeze:1,grid:1})};
+}
+function zip(files){ // plain stored zip, no library needed
+  const E=new TextEncoder(),T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0}),out=[],dir=[];let off=0;
+  const le=(a)=>{const b=[];for(const[v,n]of a)for(let i=0;i<n;i++)b.push(v>>>8*i&255);return new Uint8Array(b)};
+  for(const[name,text]of files){const n=E.encode(name),d=E.encode(text);let c=~0;for(const b of d)c=T[(c^b)&255]^c>>>8;c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5A21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([[0x04034b50,4],...h]),n,d);dir.push(le([[0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[off,4]]),n);off+=30+n.length+d.length}
+  const len=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([[0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[len,4],[off,4],[0,2]])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function excel(t){
+  const m=model(t),H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',O='http://schemas.openxmlformats.org/',rel=O+'officeDocument/2006/relationships';
+  const rs='[&gt;=10000000]&quot;₹&quot;##\\,##\\,##\\,##0;[&gt;=100000]&quot;₹&quot;##\\,##\\,##0;&quot;₹&quot;#,##0';
+  const xf=(n,f,b,x='')=>`<xf numFmtId="${n}" fontId="${f}" fillId="${b}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"${x?' applyAlignment="1"':''}>${x}</xf>`,wrap='<alignment wrapText="1" vertical="top"/>',R='<alignment horizontal="right"/>';
+  const xs=[xf(0,0,0),xf(0,1,0),xf(0,2,2),xf(0,0,0),xf(164,0,0),xf(10,0,0),xf(1,0,0),xf(164,3,3),xf(10,3,3),xf(1,3,3),xf(164,4,0),xf(0,5,0),xf(0,4,0,R),xf(0,3,3),xf(165,0,0),xf(2,0,0)];
+  const font=(sz,c,b)=>`<font>${b?'<b/>':''}<sz val="${sz}"/><color rgb="FF${c}"/><name val="Calibri"/></font>`,fill=c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+  return zip([['[Content_Types].xml',H+`<Types xmlns="${O}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${[1,2,3].map(i=>`<Override PartName="/xl/worksheets/sheet${i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+  ['_rels/.rels',H+`<Relationships xmlns="${O}package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',H+`<workbook xmlns="${O}spreadsheetml/2006/main" xmlns:r="${rel}"><sheets>${['Plan','Yearly','Monthly'].map((n,i)=>`<sheet name="${n}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+  ['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="${O}package/2006/relationships">${[1,2,3].map(i=>`<Relationship Id="rId${i}" Type="${rel}/worksheet" Target="worksheets/sheet${i}.xml"/>`).join('')}<Relationship Id="rId4" Type="${rel}/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',H+`<styleSheet xmlns="${O}spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="${rs}"/><numFmt numFmtId="165" formatCode="0.0000%"/></numFmts><fonts count="6">${font(11,'1D1040')}${font(18,'2B1479',1)}${font(11,'FFFFFF',1)}${font(11,'0000FF')}${font(11,'1D1040',1)}${font(10,'625880')}</fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('2B1479')}${fill('FFF4CC')}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xs.length}">${xs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+  ['xl/worksheets/sheet1.xml',m.plan],['xl/worksheets/sheet2.xml',m.year],['xl/worksheets/sheet3.xml',m.month]]);
+}
+let dl=null;window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
+const keep=async()=>{
+  const name=`aheadly-${S.tab}-plan.xlsx`,say=t=>{$('xlm').textContent=t;if(!$('jx').hidden)$('jm').textContent=t};
+  try{
+    const data=excel(S.tab);
+    if(dl)await dl.save({filename:name,data});
+    else if(window.claude?.use){say('Download is not available in this view. It works on the Aheadly website.');return}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+    say(`Saved as ${name}. Change the yellow cells to try other numbers.`);
+  }catch(e){say('The file was not saved. Tap the button to try again.')}
+};
+// ask for name and email once, then remember on this device
+$('xlb').onclick=()=>known?keep():$('gate').showModal();
+$('jx').onclick=keep;$('gx').onclick=()=>$('gate').close();
+$('gate').onclick=e=>{if(e.target===$('gate'))$('gate').close()};
+$('gf').onsubmit=async e=>{
+  e.preventDefault();const b=$('gb'),d=new FormData(e.target);d.set('form-name','signup');d.set('website','');b.disabled=true;b.textContent='Preparing…';
+  try{await post(d);remember()}catch{} // a failed send never blocks the download
+  b.disabled=false;b.textContent='Download Excel';$('gate').close();keep();
+};
+/* ---- start ---- */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const start=d=>{try{load(JSON.parse(localStorage.getItem('calc1')))}catch{}load(d);go(S.tab)};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
