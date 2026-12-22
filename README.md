@@ -2,7 +2,7 @@
 
 **Plan your future better.** A free money planner for India that shows what your savings could grow to, and whether they will last.
 
-**Live site:** https://aheadly-rsjn.netlify.app
+**Live site:** https://aheadly.live
 
 ![Aheadly on a laptop, showing the Life tool](docs/laptop.png)
 

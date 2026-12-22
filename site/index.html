@@ -3,7 +3,7 @@
 <title>Aheadly: SIP, SWP and life money calculator</title>
 <meta name="description" content="Plan your future better. Free SIP, SWP, goal and life timeline calculators in rupees.">
 <link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2b1479">
-<meta property="og:title" content="Aheadly: see where your money takes you"><meta property="og:description" content="Free SIP, SWP, goal and life timeline calculators in rupees."><meta property="og:image" content="https://aheadly-rsjn.netlify.app/share.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Aheadly: see where your money takes you"><meta property="og:description" content="Free SIP, SWP, goal and life timeline calculators in rupees."><meta property="og:image" content="https://aheadly.live/share.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%221024%22%20height%3D%221024%22%20role%3D%22img%22%20aria-label%3D%22aheadly%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2226%22%20fill%3D%22%232b1479%22/%3E%3Cg%20transform%3D%22translate%2816.6%206.5%29%20scale%28.98%29%22%3E%3Cpath%20d%3D%22M4%2053a17.5%2017.5%200%201%200%2035%200a17.5%2017.5%200%201%200-35%200ZM39%2035.5V70.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2220.5%22%20r%3D%228.4%22%20fill%3D%22%23ffb728%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="Compound interest calculator with SIP, goal planner and SWP calculators, in Indian rupees. Pick monthly, quarterly, half-yearly or yearly compounding, and see the final value, its worth after inflation, a growth curve and a yearly table. A stress test shows results if returns come in higher or lower. The goal tab finds the SIP needed for a target. The Life tab draws one curve by age, with big expenses to drag along it. Deep violet page with marigold curves. Also called a retirement calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -28,20 +28,20 @@ button{cursor:pointer}
 #field{background:radial-gradient(90% 70% at 85% 0,#4a26b8 0,transparent 70%),var(--field);color:#fff;padding-block:18px 40px}
 #top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;margin-bottom:20px}
 h1{font-size:19px;font-weight:600;line-height:1.2}
-body{padding-top:66px;padding-bottom:64px}
-#tabs{position:fixed;inset:0 0 auto;z-index:6;display:flex;height:66px;background:var(--deep);padding:5px 6px;box-shadow:0 6px 24px #0e044a59}
+body{padding-bottom:74px}
+#tabs{position:fixed;inset:auto 0 0;z-index:6;display:flex;height:74px;background:var(--deep);padding:7px 8px 9px;box-shadow:0 -6px 24px #0e044a59}
 #tabs button{flex:1;min-height:56px;border:0;border-radius:12px;background:none;color:var(--fdim);padding:2px 0 0;font-size:14px;font-weight:500;line-height:1.2}
 #tabs svg{display:block;margin:0 auto 1px}
 #tabs [aria-selected=true]{color:#fff;background:#4526b0;font-weight:650}
 #tabs [aria-selected=true] svg{color:var(--mari)}
 #intro{color:var(--fdim);margin:-8px 0 16px}#intro b{color:#fff}
-@media(min-width:900px){body{padding-block:0}#tabs{position:static;height:auto;flex:0 1 520px;border-radius:14px;padding:4px;box-shadow:none}#tabs svg{display:none}#tabs button{min-height:44px;font-size:17px;border-radius:10px}#tabs [aria-selected=true]{background:#fff;color:var(--deep)}#intro{font-size:19px;margin:-14px 0 24px}}
+@media(min-width:900px){body{padding-bottom:0}#tabs{position:static;height:auto;flex:0 1 520px;border-radius:14px;padding:4px;box-shadow:none}#tabs svg{display:none}#tabs button{min-height:44px;font-size:17px;border-radius:10px}#tabs [aria-selected=true]{background:#fff;color:var(--deep)}#intro{font-size:19px;margin:-14px 0 24px}}
 #grid{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
 #say{color:var(--fdim);max-width:46ch}
 #big{font-size:clamp(52px,16vw,112px);line-height:1;font-weight:700;font-stretch:80%;letter-spacing:-.015em;margin:4px 0 0;overflow-wrap:anywhere}
 #real{font-size:18px}#real b{color:var(--mari);font-weight:650}
 @media(min-width:900px){#field{padding-block:26px 56px}#top{margin-bottom:36px}#grid{grid-template-columns:392px minmax(0,1fr);column-gap:56px;align-items:start}#grid{grid-template-rows:auto auto 1fr}#form{grid-column:1;grid-row:1/4}#res{grid-column:2;grid-row:1}#sum{grid-column:2;grid-row:2}#xlw{grid-column:2;grid-row:3}}
-#mini{position:fixed;inset:66px 0 auto;z-index:5;background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px 10px;transform:translateY(-120%);visibility:hidden;transition:transform .2s,visibility .2s}
+#mini{position:fixed;inset:0 0 auto;z-index:5;background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px 10px;transform:translateY(-120%);visibility:hidden;transition:transform .2s,visibility .2s}
 #mini.on{transform:none;visibility:visible}
 #mini span{color:var(--fdim);font-size:15px}#mini b{font-size:22px;line-height:1;font-stretch:85%}
 @media(min-width:900px){#mini{display:none}}
@@ -223,7 +223,8 @@ td:last-child{font-weight:600}
 #hi button:disabled{opacity:.6}
 #hi #hx{position:absolute;top:10px;right:10px;width:44px;min-height:44px;padding:0;background:none;color:var(--dim);font-size:26px;line-height:1;font-weight:400}
 #hi .m{font-size:14px;color:var(--dim)}
-@media(max-width:520px){#hi{inset:auto 16px 16px 16px;width:auto}}
+@media(max-width:899px){#hi{bottom:86px}}
+@media(max-width:520px){#hi{inset:auto 16px 86px 16px;width:auto}}
 </style>
 <dialog id="hi" aria-labelledby="ht"><button type="button" id="hx" aria-label="Close">×</button><form id="hf"><h2 id="ht">Get money tips that help</h2><p>New tools and simple planning tips, sent to your inbox.</p>
 <input id="h-name" name="name" autocomplete="name" maxlength="80" placeholder="Your name" aria-label="Your name" required>
@@ -494,7 +495,7 @@ function chart(){
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   svg.innerHTML=`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb728" stop-opacity=".5"/><stop offset="1" stop-color="#ffb728" stop-opacity=".04"/></linearGradient></defs>
 <path d="${area(C,'v')}" fill="url(#gr)"/><path d="${band}" fill="#ffb728" fill-opacity=".28"/>${V.w?'':`<path d="${area(P,'a')}" fill="#7d66e6"/><path d="${path(P,'a')}" fill="none" stroke="#c0b2ff" stroke-width="2"/>`}${g}
-<path d="M0 ${yy(0)}H${W}" stroke="#ffffff59"/>${L?x.replace(/>(\d+)</g,(m,y)=>'>'+(y==='0'?'Age ':'')+(+y+L.s.age)+'<')+phases():x.replace('>0<','>0<')}
+<path d="M0 ${yy(0)}H${W}" stroke="#ffffff59"/>${L?x.replace(/>(\d+)</g,(m,y)=>'>'+(y==='0'&&X(gap)-X(0)>62?'Age ':'')+(+y+L.s.age)+'<')+phases():x.replace('>0<','>0<')}
 ${V.T?`<path d="M0 ${yy(V.T)}H${W}" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${W*.42}" y="${yy(V.T)-6}" text-anchor="middle" style="fill:#fff">Goal ${brief(V.T)}</text>`:''}
 <path d="${path(C,'v')}" fill="none" stroke="#ffb728" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${lb}
 <path id="cx" stroke="#fff" stroke-opacity=".6"/><circle id="dot" r="6.5" fill="#ffb728" stroke="#2b1479" stroke-width="3" cx="${X(end.y)}" cy="${yy(end.v)}"/>${pins}`;
@@ -528,7 +529,7 @@ $('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;
 $('calc').onclick=()=>{
   document.activeElement?.blur?.();draw();
   const b=$('big'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(b.getBoundingClientRect().top<120)scrollTo({top:Math.max(0,scrollY+$('res').getBoundingClientRect().top-90),behavior:calm?'auto':'smooth'});
+  if(b.getBoundingClientRect().top<120)scrollTo({top:Math.max(0,scrollY+$('res').getBoundingClientRect().top-24),behavior:calm?'auto':'smooth'});
   b.classList.remove('lit');void b.offsetWidth;b.classList.add('lit');
 };
 $('reset').onclick=()=>{S[S.tab]={...copy(DEF[S.tab]),infl:S[S.tab].infl};form();draw()};
