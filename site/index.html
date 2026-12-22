@@ -529,7 +529,9 @@ $('card').addEventListener('focusout',e=>{if(e.target.dataset?.f==='cost')e.targ
 $('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()});
 /* ---- sign-up (Netlify Forms) ---- */
 const NOTE='';
-const post=async d=>{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()});if(!r.ok)throw 0};
+// Sign-ups are stored by Netlify Forms, wherever the page is hosted. From another host the reply cannot be read, so only a network failure counts as an error.
+const BOX='https://aheadly-rsjn.netlify.app/',home=location.origin+'/'===BOX;
+const post=async d=>{const r=await fetch(BOX,{method:'POST',mode:home?'same-origin':'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()});if(home&&!r.ok)throw 0};
 let known=false;try{known=localStorage.getItem('aheadly-in')==='1'}catch{}
 const remember=()=>{known=true;try{localStorage.setItem('aheadly-in','1')}catch{}};
 $('jf').onsubmit=async e=>{

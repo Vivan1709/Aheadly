@@ -39,14 +39,14 @@
 - One page of plain HTML, CSS and JavaScript. No framework and no build step.
 - The chart is hand-drawn SVG.
 - The Excel file is created in the browser, without a spreadsheet library.
-- Hosted on Netlify. Sign-ups use Netlify Forms and are never stored in this repository.
+- Runs on any static host. Sign-ups use Netlify Forms and are never stored in this repository.
 - Calculator inputs stay in the visitor's browser.
 
 Built with the help of Claude, an AI assistant.
 
 ## Run it
 
-Open `site/index.html` in a browser. The sign-up form works only on Netlify.
+Open `site/index.html` in a browser.
 
 ## Please note
 
