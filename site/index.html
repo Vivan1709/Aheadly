@@ -5,7 +5,7 @@
 <link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#2b1479">
 <meta property="og:title" content="Aheadly: what corpus can you realistically build?"><meta property="og:description" content="Plan your SIP, your big expenses and your monthly withdrawals. Free, in rupees."><meta property="og:image" content="https://aheadly.live/share.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%221024%22%20height%3D%221024%22%20role%3D%22img%22%20aria-label%3D%22aheadly%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2226%22%20fill%3D%22%232b1479%22/%3E%3Cg%20transform%3D%22translate%2816.6%206.5%29%20scale%28.98%29%22%3E%3Cpath%20d%3D%22M4%2053a17.5%2017.5%200%201%200%2035%200a17.5%2017.5%200%201%200-35%200ZM39%2035.5V70.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2220.5%22%20r%3D%228.4%22%20fill%3D%22%23ffb728%22/%3E%3C/g%3E%3C/svg%3E">
-<meta name="claude:search" content="Compound interest calculator with SIP, goal planner and SWP calculators, in Indian rupees. Pick monthly, quarterly, half-yearly or yearly compounding, and see the final value, its worth after inflation, a growth curve and a yearly table. A stress test shows results if returns come in higher or lower. The goal tab finds the SIP needed for a target. The Invest tab covers SIP and one-time money. The Freedom tab finds the age someone could stop working, with choices to tap that move it. The Life tab draws one curve by age, with big expenses to drag along it. It opens on a landing page. Deep violet with marigold curves. Also called a retirement calculator.">
+<meta name="claude:search" content="Compound interest calculator with SIP, goal planner and SWP calculators, in Indian rupees. Pick monthly, quarterly, half-yearly or yearly compounding, and see the final value, its worth after inflation, a growth curve and a yearly table. A stress test shows results if returns come in higher or lower. The goal tab finds the SIP needed for a target. The Invest tab covers SIP and one-time money. The Life tab draws one curve by age, with big expenses to drag along it, and gives the age someone could stop working. It opens on a landing page. Deep violet with marigold curves. Also called a retirement calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap" media="print" onload="this.media='all'">
@@ -77,7 +77,7 @@ body{padding-bottom:74px}
 <div id="mini" aria-hidden="true"><span></span><b></b></div>
 <div id="field"><div class="w">
 <header id="top"><h1><a href="#home" aria-label="Aheadly home"><svg viewBox="-6 4 393 104" width="152" height="40" role="img" aria-label="Aheadly" style="display:block"><path d="M0 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0ZM40 40V80M63 12V80M63 59a19 19 0 0 1 38 0V80M120 60H160A20 20 0 1 0 154.5 73.8M177 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0ZM217 40V80M236 60a20 20 0 1 0 40 0a20 20 0 1 0-40 0ZM276 12V80M299 12V80M322 40V61a19 19 0 0 0 38 0M360 40V82A19 19 0 0 1 327 95" fill="none" stroke="#fff" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="377" cy="21" r="7.8" fill="#ffb728"/></svg></a><span style="display:block;font-size:16px;font-weight:400;color:var(--fdim);margin-top:4px">Plan your future better</span></h1>
-<div id="tabs" role="tablist" aria-label="Calculator"><button role="tab" id="t-sip" data-t="sip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20V9M20 20V5"/></svg>Invest</button><button role="tab" id="t-goal" data-t="goal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>Goal</button><button role="tab" id="t-swp" data-t="swp"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>SWP</button><button role="tab" id="t-life" data-t="life"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19c6 0 9-3 11-12l7 8"/></svg>Life</button><button role="tab" id="t-free" data-t="free"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 4v5M4.5 10.5l2 2M19.5 10.5l-2 2"/></svg>Freedom</button></div></header>
+<div id="tabs" role="tablist" aria-label="Calculator"><button role="tab" id="t-sip" data-t="sip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20V9M20 20V5"/></svg>Invest</button><button role="tab" id="t-goal" data-t="goal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>Goal</button><button role="tab" id="t-swp" data-t="swp"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>SWP</button><button role="tab" id="t-life" data-t="life"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19c6 0 9-3 11-12l7 8"/></svg>Life</button></div></header>
 <p id="intro"></p>
 <div id="grid">
 <style>
@@ -88,6 +88,7 @@ body{padding-bottom:74px}
 .life #facts{display:block;margin:0}
 .life #facts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0 9px;border-top:1px solid #ffffff2e}
 .life #facts dt{font-size:17px}.life #facts dd{text-align:right;flex:none}
+.ev small{grid-column:1/-1;color:var(--vio);font-size:15px;line-height:1.3;margin-top:6px}.ev small:empty{display:none}
 #fnote{color:var(--fdim);font-size:15px}#fnote:empty{display:none}
 @media(max-width:899px){.life #sum{order:1}.life #form{order:2}.life #xlw{order:3}}
 .life #low>:first-child{grid-column:1/-1}
@@ -113,23 +114,8 @@ h1{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1
 </style>
 <section id="res"><p id="say"></p><div id="big"></div><p id="real"></p><button type="button" id="fix" hidden></button><p id="warn"></p>
 <div id="chart"><svg id="svg" tabindex="0" role="img"></svg><div id="tip" hidden></div></div>
-<div id="key"></div>
-<div id="tap" hidden><div id="bar"><i id="b1"><b>Working</b></i><i id="b2"><b>Free</b></i><u id="b0"></u></div><p id="ages"><span></span><span></span></p>
-<h2>Tap anything to see your date move</h2><div id="tiles"></div></div></section>
+<div id="key"></div></section>
 <style>
-.free #svg,.free #key,.free #low{display:none}
-#bar{position:relative;display:flex;gap:3px;height:58px;margin-top:4px}
-#bar i{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;font-style:normal;border-radius:12px;background:#6a4fe0;transition:flex-grow .45s cubic-bezier(.3,1.3,.5,1);white-space:nowrap}
-#bar b{font-weight:650;padding-top:3px}#b2{background:var(--mari)!important;color:#1e0c5c}
-#b0{position:absolute;top:-7px;bottom:-7px;width:0;border-left:3px dotted #fff}
-#ages{display:flex;justify-content:space-between;color:var(--fdim);font-size:15px;margin-top:6px}
-#tap h2{font-size:22px;margin:24px 0 0}
-#tiles h3{margin:16px 0 8px;font-size:15px;font-weight:500;color:var(--fdim)}
-#tiles div{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-#tiles button{text-align:left;min-height:84px;border:1.5px solid #ffffff2e;border-radius:16px;background:#ffffff14;color:#fff;padding:12px 14px 9px;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
-#tiles button span{font-weight:600}#tiles button small{font-size:15px;color:#ddd4fb}#tiles .good small{color:var(--mari)}
-#tiles [aria-pressed=true]{background:#fff;border-color:#fff;color:#1d1040}#tiles [aria-pressed=true] small{color:#5a35d6}
-#tiles [aria-pressed=true] span::before{content:"✓ "}
 #form{color:var(--ink)}
 #card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #0e044a66}
 .f{background:var(--card);padding:12px 16px 8px;display:flex;align-items:flex-end;gap:8px;transition:background .15s}
@@ -204,7 +190,7 @@ td:last-child{font-weight:600}
 @media(max-width:420px){.s{grid-template-columns:38px minmax(0,1fr) 74px 78px;gap:9px}}
 </style>
 <div class="w"><div id="low">
-<details class="fold" open><summary><h2 id="sth2">If returns are higher or lower</h2></summary><p class="sub" id="sth"></p>
+<details class="fold" open><summary><h2>If returns are higher or lower</h2></summary><p class="sub" id="sth"></p>
 <div class="seg" id="gap" role="group" aria-label="Stress test step"><button type="button" data-v="1">±1%</button><button type="button" data-v="2">±2%</button><button type="button" data-v="3">±3%</button><button type="button" data-v="5">±5%</button></div>
 <div id="stress"></div></details>
 <details class="fold wide" id="cmpS"><summary><h2>Same plan, different compounding</h2></summary><table id="cmp"><thead><tr><th>Compounded</th><th>True yearly rate</th><th id="cmph"></th></tr></thead><tbody></tbody></table></details>
@@ -237,7 +223,7 @@ td:last-child{font-weight:600}
 @media(min-width:900px){.tool{grid-template-columns:130px minmax(0,1fr) minmax(0,1.3fr) 150px;align-items:center}.tool button{margin:0;justify-self:end}}
 </style>
 <section id="about" class="w"><h2>Plan your future better</h2><p>Aheadly shows where your money could take you. Pick a tool, type a few numbers, and the answer appears as you type. It is free, needs no login, and your numbers stay on your device.</p>
-<div><div class="tool"><h3>Invest</h3><p><strong>Invest monthly, once, or both, and see what it grows to.</strong></p><p>Covers SIPs and compound interest in one place. Your money earns returns, and those returns earn returns too.</p><button type="button" data-go="sip">Try Invest</button></div><div class="tool"><h3>Goal</h3><p><strong>Know the amount you want? Find the SIP that gets you there.</strong></p><p>We work backwards from your target and date to the monthly amount you need today.</p><button type="button" data-go="goal">Try Goal</button></div><div class="tool"><h3>Life</h3><p><strong>See if your money will last through retirement.</strong></p><p>Four answers draw one curve: it rises while you save and falls while you spend. Add a home, car or college if you like.</p><button type="button" data-go="life">Try Life</button></div><div class="tool"><h3>Freedom</h3><p><strong>Find the date you could stop working.</strong></p><p>See the age when your money can pay your bills for good, then tap a car, a wedding or a bigger SIP and watch the date move.</p><button type="button" data-go="free">Try Freedom</button></div><div class="tool"><h3>SWP</h3><p><strong>Turn your savings into a regular income.</strong></p><p>Your money keeps earning while you withdraw. We show what is left, or when it runs out.</p><button type="button" data-go="swp">Try SWP</button></div></div></section>
+<div><div class="tool"><h3>Invest</h3><p><strong>Invest monthly, once, or both, and see what it grows to.</strong></p><p>Covers SIPs and compound interest in one place. Your money earns returns, and those returns earn returns too.</p><button type="button" data-go="sip">Try Invest</button></div><div class="tool"><h3>Goal</h3><p><strong>Know the amount you want? Find the SIP that gets you there.</strong></p><p>We work backwards from your target and date to the monthly amount you need today.</p><button type="button" data-go="goal">Try Goal</button></div><div class="tool"><h3>Life</h3><p><strong>See if your money will last through retirement.</strong></p><p>Four answers draw one curve: it rises while you save and falls while you spend. It also finds the age you could stop working, and how far a home, car or college pushes that back.</p><button type="button" data-go="life">Try Life</button></div><div class="tool"><h3>SWP</h3><p><strong>Turn your savings into a regular income.</strong></p><p>Your money keeps earning while you withdraw. We show what is left, or when it runs out.</p><button type="button" data-go="swp">Try SWP</button></div></div></section>
 <section id="join"><div class="w"><div><h2>Keep your plan on track</h2><p class="sub">Leave your name and email to hear about new tools and get tips for reviewing your plan.</p>
 <details><summary>How your details are used</summary><p>Only your name and email are sent. The numbers you type into the calculator stay in your browser. Your details are not sold. We email you only if you ask us to. To be removed, reply to any email and ask.</p></details></div>
 <form id="jf" name="signup" method="POST" data-netlify="true" netlify-honeypot="website"><input type="hidden" name="form-name" value="signup"><p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
@@ -345,38 +331,31 @@ function sipFor(q){ // smallest SIP that pays for everything until the last age
   let a=0,b=1e8;while(b-a>.5){const m=(a+b)/2;ok(m)?b=m:a=m}
   return Math.ceil(b/100)*100;
 }
-// Freedom: work and invest for R months, then live off the money until the last age
-function trip(s,R,rec){
-  const g1=grow(s.rate,s.comp),g2=grow(s.rate2,s.comp),n=(s.till-s.age)*12;
-  let v=s.init,dry=-1,x=s.amt,u=1,inn=0,out=0;const short=[],pts=[{y:0,v}],curve=[{y:0,v}],rows=[];
+// Can the money last if you invest for R months and then live off it?
+function lasts(s,R){
+  const g1=grow(s.rate,s.comp),g2=grow(s.rate2,s.comp),n=(s.till-s.age)*12;let v=s.init,x=s.amt,u=1;
   for(let k=0;k<n;k++){
-    const Y=Math.floor(k/12);
     if(k%12===0){
       if(k){x*=1+s.step/100;u*=1+s.infl/100}
-      inn=out=0;let hit=0;s.ev.forEach((e,i)=>{if(e.age===s.age+Y&&e.cost>0){const c=e.cost*u,pay=Math.min(v,c);if(c-pay>1)short.push({i,by:c-pay,Y});v-=pay;out+=pay;hit=1}});
-      if(hit&&rec)curve.push({y:Y,v,u});
+      for(const e of s.ev)if(e.cost>0&&e.age===s.age+k/12){const c=e.cost*u;if(c-v>1&&k>=R)return false;v=Math.max(0,v-c)}
     }
-    if(k<R){v=(v+x)*g1;inn+=x}
-    else{v*=g2;const w=s.spend*u,got=Math.min(v,w);v-=got;out+=got;if(dry<0&&w-got>.01){dry=k;v=0}}
-    if(rec&&k+1===R&&R%12)curve.push({y:R/12,v});
-    if(rec&&k%12===11){pts.push({y:Y+1,v});curve.push({y:Y+1,v});rows.push({y:Y,inn,out,v})}
+    if(k<R)v=(v+x)*g1;else{v=v*g2-s.spend*u;if(v<-.01)return false;v=Math.max(0,v)}
   }
-  return{ok:dry<0&&!short.some(e=>e.Y*12>=R),short,pts,curve,rows,end:v};
+  return true;
 }
 function freeAt(s){ // first month from which the money lasts; null if that never happens
-  const n=(s.till-s.age)*12,ok=k=>trip(s,k).ok;let a=-1,b=n-12;
+  const n=(s.till-s.age)*12,ok=k=>lasts(s,k);let a=-1,b=n-12;
   if(!ok(b))return null;
   while(b-a>1){const m=(a+b)>>1;ok(m)?b=m:a=m}
   return b;
 }
 /* ---- state ---- */
-const DEF={tab:'sip',gap:1,free:{buy:0,buyAge:30,on:[]},
+const DEF={tab:'sip',gap:1,
  sip:{init:0,amt:15000,every:12,step:5,rate:12,comp:12,years:15,infl:4.5},
  goal:{amt:10000000,init:0,every:12,step:0,rate:12,comp:12,years:15,infl:4.5},
  swp:{src:'sip',own:5000000,amt:30000,every:12,step:0,rate:8,comp:12,years:25,infl:4.5},
  life:{age:24,ret:60,stop:60,till:85,amt:15000,init:0,step:5,infl:4.5,rate:12,rate2:8,spend:100000,comp:12,ev:[{name:'Home',age:35,cost:1000000},{name:'College',age:48,cost:2000000}]}};
-const TABS=['sip','goal','swp','life','free'];
-const own=k=>S.tab==='free'&&k in DEF.life?S.life:S[S.tab]; // Freedom shares its numbers with Life
+const TABS=['sip','goal','swp','life'];
 const copy=o=>JSON.parse(JSON.stringify(o));
 let S={...copy(DEF),v:2,inf:2};
 const load=d=>{if(!d)return;if(d.v!==2)d={...d,life:null};
@@ -384,7 +363,7 @@ const load=d=>{if(!d)return;if(d.v!==2)d={...d,life:null};
     const c={amt:100000,rate:7,comp:4,years:10,...d.ci};
     if(d.swp?.src==='ci')d={...d,swp:{...d.swp,src:'own',own:Math.round(ci(c).end)}};
     if(d.tab==='ci')d={...d,tab:'sip',sip:{...d.sip,init:c.amt,amt:0,rate:c.rate,comp:c.comp,years:c.years}};
-  }for(const t of TABS)for(const k in DEF[t])if(d[t]&&typeof d[t][k]===typeof DEF[t][k])S[t][k]=d[t][k];if(Array.isArray(d.life?.ev))S.life.ev=d.life.ev.slice(0,8).map(e=>({name:String(e?.name??'').slice(0,40),age:+e?.age||0,cost:+e?.cost||0}));else S.life.ev=copy(DEF.life.ev);S.free.on=(Array.isArray(d.free?.on)?d.free.on:[]).filter(x=>['phone','trip','car','wed','own','more','less','step'].includes(x));if(TABS.includes(d.tab))S.tab=d.tab;if([1,2,3,5].includes(d.gap))S.gap=d.gap;
+  }for(const t of TABS)for(const k in DEF[t])if(d[t]&&typeof d[t][k]===typeof DEF[t][k])S[t][k]=d[t][k];if(Array.isArray(d.life?.ev))S.life.ev=d.life.ev.slice(0,8).map(e=>({name:String(e?.name??'').slice(0,40),age:+e?.age||0,cost:+e?.cost||0}));else S.life.ev=copy(DEF.life.ev);if(d.tab==='free')S.tab='life';if(TABS.includes(d.tab))S.tab=d.tab;if([1,2,3,5].includes(d.gap))S.gap=d.gap;
   // plans saved before the new examples: move untouched ones to the new defaults
   if(d.v&&d.inf!==2){if(!d.inf)for(const t of TABS)if(S[t].infl===6)S[t].infl=4.5;
     const was=(t,o)=>Object.keys(o).every(k=>S[t][k]===o[k]),i=t=>S[t].infl;
@@ -415,11 +394,9 @@ const FORM={
 const age=(k,l)=>num(k,l,110,{int:1});
 FORM.life=[age('age','Your age'),age('ret','Retire at'),money('amt','I invest monthly',{wide:0}),money('spend',"I'll spend monthly",{wide:0}),{k:'note',note:"For spending after you retire, enter what that life costs now. We add inflation for you."},{k:'ev',ev:1},
  ...[money('init','Already saved'),step('Raise SIP yearly'),infl,num('rate','Return before retiring',50,{post:'%'}),num('rate2','Return after retiring',50,{post:'%'}),age('stop','Stop SIP at'),age('till','Plan until'),comp].map(M)];
-FORM.free=[age('age','Your age'),money('init','Already saved',{wide:0}),money('amt','I invest monthly',{wide:0}),money('spend',"I'd live on, monthly",{wide:0}),{k:'note',note:'Want to test something else? Enter its price now, and the age you would buy things.'},money('buy','Something else costs',{wide:0}),age('buyAge','Buy at age'),
- ...[step('Raise SIP yearly'),infl,num('rate','Return while working',50,{post:'%'}),num('rate2','Return after that',50,{post:'%'}),age('till','Money must last until'),comp].map(M)];
 const PRE=[['Home',8,1000000],['Car',5,800000],['Wedding',4,1000000],['College',18,1500000],['Other',10,500000]];
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const events=()=>`<div class="f p wide" id="w-ev" role="group" aria-label="Big expenses"><p>${S.life.ev.length?"Enter what each costs now. We add inflation. Drag a label on the curve to change its age.":'Any big expenses ahead? Tap to add. (Optional)'}</p>${S.life.ev.map((e,i)=>`<section class="ev"><input id="i-ev${i}-name" data-ev="${i}" data-f="name" maxlength="40" aria-label="Expense name" value="${esc(e.name)}"><button type="button" data-del="${i}" aria-label="Remove ${esc(e.name)}">×</button><div>Age<input id="i-ev${i}-age" data-ev="${i}" data-f="age" inputmode="numeric" aria-label="Age" value="${e.age}">₹<input id="i-ev${i}-cost" data-ev="${i}" data-f="cost" inputmode="decimal" aria-label="Cost now" value="${nf(e.cost)}"></div></section>`).join('')}${S.life.ev.length<8?`<div class="chips">${PRE.map((p,i)=>`<button type="button" data-add="${i}">+ ${p[0]}</button>`).join('')}</div>`:''}</div>`;
+const events=()=>`<div class="f p wide" id="w-ev" role="group" aria-label="Big expenses"><p>${S.life.ev.length?"Enter what each costs now. We add inflation. Drag a label on the curve to change its age.":'Any big expenses ahead? Tap to add. (Optional)'}</p>${S.life.ev.map((e,i)=>`<section class="ev"><input id="i-ev${i}-name" data-ev="${i}" data-f="name" maxlength="40" aria-label="Expense name" value="${esc(e.name)}"><button type="button" data-del="${i}" aria-label="Remove ${esc(e.name)}">×</button><div>Age<input id="i-ev${i}-age" data-ev="${i}" data-f="age" inputmode="numeric" aria-label="Age" value="${e.age}">₹<input id="i-ev${i}-cost" data-ev="${i}" data-f="cost" inputmode="decimal" aria-label="Cost now" value="${nf(e.cost)}"></div><small id="ev${i}-d"></small></section>`).join('')}${S.life.ev.length<8?`<div class="chips">${PRE.map((p,i)=>`<button type="button" data-add="${i}">+ ${p[0]}</button>`).join('')}</div>`:''}</div>`;
 const show=(f,v)=>nf(v,f.pre?0:2);
 const pickr=(k,o,l,c)=>`<select id="i-${k}" data-k="${k}" class="${c}" aria-label="${l}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
 let more=false;
@@ -428,22 +405,22 @@ function form(){
    ?`<div class="f p wide" id="w-${f.k}" role="group" aria-label="${f.l}"><p>${f.l}</p><div class="seg">${f.seg.map(([v,l])=>`<button type="button" data-k="${f.k}" data-v="${v}">${l}</button>`).join('')}</div>${f.k==='src'?'<p id="srch"></p>':''}</div>`
    :f.opts&&!f.sel?`<div class="f p" id="w-${f.k}"><p>${f.l}</p>${pickr(f.k,f.opts,f.l,'full')}</div>`
    :`<div class="f${f.wide?' wide':''}" id="w-${f.k}"><label for="i-${f.k}">${f.l}<span class="in">${f.pre?`<span>${f.pre}</span>`:''}<input id="i-${f.k}" data-k="${f.k}" inputmode="decimal" autocomplete="off">${f.post?`<span>${f.post}</span>`:''}</span></label>${f.sel?pickr(f.sel,f.opts,'How often',''):''}</div>`,F=FORM[S.tab];
-  $('card').innerHTML=F.filter(f=>!f.more).map(cell).join('')+`<details class="more"${more?' open':''}><summary><b>${S.tab==='life'||S.tab==='free'?'Change assumptions':'More options'}</b><span id="asm"></span></summary><div class="in2">${F.filter(f=>f.more).map(cell).join('')}</div></details>`;
+  $('card').innerHTML=F.filter(f=>!f.more).map(cell).join('')+`<details class="more"${more?' open':''}><summary><b>${S.tab==='life'?'Change assumptions':'More options'}</b><span id="asm"></span></summary><div class="in2">${F.filter(f=>f.more).map(cell).join('')}</div></details>`;
   $('card').querySelector('.more').ontoggle=e=>{more=e.target.open};
-  $('card').querySelectorAll('input').forEach(e=>{const f=FORM[S.tab].find(x=>x.k===e.dataset.k);if(f)e.value=show(f,own(f.k)[f.k])});
-  $('card').querySelectorAll('select').forEach(e=>e.value=own(e.dataset.k)[e.dataset.k]);
+  $('card').querySelectorAll('input').forEach(e=>{const f=FORM[S.tab].find(x=>x.k===e.dataset.k);if(f)e.value=show(f,S[S.tab][f.k])});
+  $('card').querySelectorAll('select').forEach(e=>e.value=S[S.tab][e.dataset.k]);
 }
 /* ---- results ---- */
 let V={pts:[]},sel=-1,open=false;
 const startOf=()=>S.swp.src==='own'?S.swp.own:sip(S.sip).end;
 const run=(t,s)=>t==='sip'?sip(s):t==='goal'?goal(s):swp(s,startOf());
-const INTRO={sip:'<b>Invest.</b> Monthly, one-time or both. See what it becomes.',goal:'<b>Goal.</b> Find the SIP that reaches your target.',swp:'<b>SWP.</b> Draw a regular income from your savings.',life:'<b>Life.</b> See the corpus you can build and what is left later.',free:'<b>Freedom.</b> Find the date you could stop working.'};
-const asm=()=>{const t=S.tab,s=t==='free'?S.life:S[t];$('xlw').hidden=t==='free';const p=v=>nf(v,2)+'%';$('intro').innerHTML=INTRO[t];$('asm').textContent=t==='life'?`Returns ${p(s.rate)}, then ${p(s.rate2)} once retired. Inflation ${p(s.infl)}. SIP raised ${p(s.step)} a year. Plan until ${s.till}.`:t==='free'?`Returns ${p(s.rate)}, then ${p(s.rate2)}. Inflation ${p(s.infl)}. SIP raised ${p(s.step)} a year. Money lasts until ${s.till}.`:`${t==='swp'?'Withdrawal':'SIP'} raised ${p(s.step)} a year. Inflation ${p(s.infl)}.`};
+const INTRO={sip:'<b>Invest.</b> Monthly, one-time or both. See what it becomes.',goal:'<b>Goal.</b> Find the SIP that reaches your target.',swp:'<b>SWP.</b> Draw a regular income from your savings.',life:'<b>Life.</b> See the corpus you can build and what is left later.'};
+const asm=()=>{const t=S.tab,s=S[t];const p=v=>nf(v,2)+'%';$('intro').innerHTML=INTRO[t];$('asm').textContent=t==='life'?`Returns ${p(s.rate)}, then ${p(s.rate2)} once retired. Inflation ${p(s.infl)}. SIP raised ${p(s.step)} a year. Plan until ${s.till}.`:`${t==='swp'?'Withdrawal':'SIP'} raised ${p(s.step)} a year. Inflation ${p(s.infl)}.`};
 const tabs=()=>{
   asm();$('cmpS').hidden=$('gap').hidden=true;
-  document.body.classList.toggle('life',S.tab==='life'||S.tab==='free');document.body.classList.toggle('free',S.tab==='free');$('tap').hidden=S.tab!=='free';
+  document.body.classList.toggle('life',S.tab==='life');
   document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t===S.tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
-  document.querySelectorAll('#card .seg button').forEach(b=>b.setAttribute('aria-pressed',String(own(b.dataset.k)[b.dataset.k])===b.dataset.v));
+  document.querySelectorAll('#card .seg button').forEach(b=>b.setAttribute('aria-pressed',String(S[S.tab][b.dataset.k])===b.dataset.v));
   document.querySelectorAll('#gap button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.gap));
 };
 function drawLife(){
@@ -453,6 +430,8 @@ function drawLife(){
   const at=i=>life({...q,rate:Math.max(0,s.rate+i),rate2:Math.max(0,s.rate2+i)});
   const nm=i=>s.ev[i].name||'Expense',atRet=R.pts[s.ret-s.age].v,need=sipFor(q);
   const amt=n=>n>=1e7?words(n):about(n),pay=words(s.spend)||full(s.spend),mid=R.dry<0&&s.till-s.ret>5?s.till-5:0,bal=a=>D(R.pts[a-s.age].v,a-s.age);
+  const p={...s,ev:q.ev},m=freeAt(p),old=k=>plural(s.age+Math.floor(k/12),'year')+(k%12?' '+plural(k%12,'month'):'');
+  q.ev.forEach((e,i)=>{const b=m===null?null:freeAt({...p,ev:q.ev.filter((_,j)=>j!==i)});$(`ev${i}-d`).textContent=b!==null&&m>b?`Makes you work ${span(m-b)} longer`:''});
   $('say').textContent=`By ${s.ret}, your corpus could be`;
   $('big').textContent=amt(D(atRet,s.ret-s.age));
   const less=need===null?' Try retiring later or spending less.':'';
@@ -465,7 +444,7 @@ function drawLife(){
   $('warn').textContent=warn.join(' ');
   $('mini').firstChild.textContent=`Corpus at ${s.ret}`;$('mini').lastChild.textContent=amt(D(atRet,s.ret-s.age));
   $('split').innerHTML='';$('split').hidden=true;
-  $('facts').innerHTML=[[`By ${s.ret}, your corpus`,amt(D(atRet,s.ret-s.age))],['Then you withdraw',pay+' a month'],...(mid?[[`By ${mid}, you'll have left`,amt(bal(mid))]]:[]),R.dry<0?[`By ${s.till}, you'll have left`,amt(D(R.end,N))]:['Your money runs out at',`Age ${R.dryAge}`]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('facts').innerHTML=[[`By ${s.ret}, your corpus`,amt(D(atRet,s.ret-s.age))],['Then you withdraw',pay+' a month'],...(mid?[[`By ${mid}, you'll have left`,amt(bal(mid))]]:[]),R.dry<0?[`By ${s.till}, you'll have left`,amt(D(R.end,N))]:['Your money runs out at',`Age ${R.dryAge}`],['You can stop working at',m===null?`Not before ${s.till}`:m?old(m):'Now']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   $('fnote').textContent=s.infl?`In today's value, after ${nf(s.infl,2)}% inflation a year. Your account would show about ${about(atRet)} at ${s.ret}${R.dry<0?` and ${about(R.end)} at ${s.till}`:''}.`:'';
   V={pts:conv(R.pts),curve:conv(R.curve),lo:conv(R.curve),hi:conv(R.curve),w:1,T:0,life:{s,nm}};
   $('key').innerHTML=`<span><i style="background:var(--mari)"></i>Your money</span>`;
@@ -480,53 +459,12 @@ function drawLife(){
   $('yr').tBodies[0].innerHTML=R.rows.map(r=>`<tr><td>${s.age+r.y}</td><td>${brief(D(r.inn,r.y))}</td><td>${brief(D(r.out,r.y))}</td><td>${brief(D(r.v,r.y+1))}</td></tr>`).join('');
   $('all').hidden=N<=10;$('yr').classList.toggle('cut',!open&&N>10);
   $('all').textContent=open?'Show first 10 years':`Show all ${N} years`;
-  $('how').textContent='SIP goes in at the start of each month until you stop. Spending comes out at the end of each month after you retire, and rises with inflation once a year. Each big expense is paid at the start of the year you reach that age, at its inflated price. The amounts filled in are examples, so replace them with yours.';
+  $('how').textContent='SIP goes in at the start of each month until you stop. Spending comes out at the end of each month after you retire, and rises with inflation once a year. Each big expense is paid at the start of the year you reach that age, at its inflated price. The amounts filled in are examples, so replace them with yours. The age you could stop working is the first month from which your money covers that spending until the last age, if you keep investing until then.';
   save();
 }
-function drawFree(){
-  tabs();
-  const q=S.life,F=S.free,s={...norm(q),ev:q.ev},N=(s.till-s.age)*12,when=Math.max(s.age,F.buyAge),pay=words(s.spend)||full(s.spend);
-  const old=k=>k===null?`Not before ${s.till}`:k===0?'Now':plural(s.age+Math.floor(k/12),'year')+(k%12?' '+plural(k%12,'month'):''),up=y=>(1+s.infl/100)**y,amt=n=>n>=1e7?words(n):about(n);
-  const add=Math.max(1000,Math.round(s.amt*.13/1000)*1000),less=Math.round(s.spend*.9/1000)*1000||s.spend;
-  const buy=(id,n,c)=>({id,n,c}),BUY=[buy('phone','New phone',1e5),buy('trip','Big holiday',3e5),buy('car','Car',8e5),buy('wed','Wedding',1e6),...(F.buy?[buy('own','Something else',F.buy)]:[])];
-  const ACT=[{id:'more',n:`Invest ${full(add)} more a month`,o:x=>({amt:x.amt+add})},{id:'less',n:`Live on ${full(less)} a month`,o:()=>({spend:less})},{id:'step',n:`Raise SIP ${nf(s.step+2,2)}% a year`,o:x=>({step:x.step+2})}];
-  const make=on=>{let p={...s,ev:[...s.ev]};for(const b of BUY)if(on.includes(b.id))p.ev.push({name:b.n,age:when,cost:b.c,id:b.id});for(const a of ACT)if(on.includes(a.id))p={...p,...a.o(p)};return p};
-  const on=F.on.filter(x=>x!=='own'||F.buy),memo={},at=o=>memo[[...o].sort()]??=(()=>{const p=make(o),m=freeAt(p);return{m,p,T:trip(p,m??N-12,1)}})();
-  const base=at([]).m,{m,p,T}=at(on),big=old(m);
-  const day=k=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth()+k,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})};
-  $('say').textContent=m===0?'You could stop working':'You could stop working at';$('big').textContent=big.replace(/(\d+) /g,'$1\u00a0');
-  const moved=!on.length||m===base?'':m===null?` Without your choices, it was ${old(base)}.`:base===null?' Your choices made this possible.':` Your choices made it <b>${span(Math.abs(m-base))} ${m<base?'sooner':'later'}</b>.`;
-  $('real').innerHTML=(m===null?`At this pace your money can't pay you ${words(p.spend)||full(p.spend)} a month until ${s.till}.`:`${m?`That's around <b>${day(m)}</b>.`:`Your money can already pay you ${pay} a month until ${s.till}.`}`)+moved;
-  // when it never happens or comes after 60, offer the SIP that makes it happen by 60
-  let need=null;const goal=(60-s.age)*12;
-  if((m===null||m>goal)&&goal>0&&s.till>61&&trip({...p,amt:1e8},goal).ok){let a=0,z=1e8;while(z-a>.5){const x=(a+z)/2;trip({...p,amt:x},goal).ok?z=x:a=x}need=Math.max(0,Math.ceil(z/100)*100-(p.amt-s.amt))}
-  $('fix').hidden=need===null;$('fix').textContent=`Be free by 60: invest ${full(need||0)} a month`;$('fix').onclick=()=>{S.life.amt=need;form();draw()};
-  const warn=T.short.map(x=>`${p.ev[x.i].name||'Expense'} at ${p.ev[x.i].age} is short by ${full(x.by/up(x.Y))}.`);if(s.age!==q.age||s.till!==q.till)warn.push(`Ages need to go in order, so this uses: now ${s.age}, money until ${s.till}.`);$('warn').textContent=warn.join(' ');
-  $('mini').firstChild.textContent='Free at';$('mini').lastChild.textContent=big;
-  // the bar: working years against free years, with a dotted line where the date was
-  const w=m??N;$('b1').style.flex=`${w} 1 0`;$('b2').style.flex=`${N-w} 1 0`;$('b1').hidden=!w;$('b2').hidden=w>=N;$('b1').firstChild.hidden=w/N<.24;$('b2').firstChild.hidden=1-w/N<.14;
-  $('b0').hidden=!on.length||m===base;$('b0').style.left=(base??N)/N*100+'%';
-  $('ages').firstChild.textContent='Age '+s.age;$('ages').lastChild.textContent='Age '+s.till;
-  const tile=(t,c)=>{
-    const is=on.includes(t.id),a=at(is?on.filter(x=>x!==t.id):on),b=is?at(on):at([...on,t.id]),d=a.m===null||b.m===null?null:b.m-a.m,no=t.c&&b.T.short.some(x=>b.p.ev[x.i].id===t.id);
-    const say=t.c&&when>=s.till?`After age ${s.till}`:no?`Not enough saved by ${when}`:d===null?(a.m===b.m?'Still not free':b.m===null?`Not free before ${s.till}`:`Free at ${old(b.m)}`):d===0?'No change':`${span(Math.abs(d))} ${d<0?'sooner':'later'}`;
-    return`<button type="button" data-tap="${t.id}" aria-pressed="${is}" class="${c}"><span>${t.n}${t.c?`<br>${words(t.c)||full(t.c)}`:''}</span><small>${say}</small></button>`};
-  const html=`<h3>If you buy, at age ${when}</h3><div>${BUY.map(b=>tile(b,'')).join('')}</div><h3>If you change</h3><div>${ACT.map(a=>tile(a,'good')).join('')}</div>`,f=document.activeElement?.dataset?.tap;
-  $('tiles').innerHTML=html;if(f)$('tiles').querySelector(`[data-tap=${f}]`)?.focus({preventScroll:true});
-  $('split').innerHTML='';$('split').hidden=true;
-  const cv=T.curve,pk=m===null?0:m===0?s.init:m%12?cv.find(c=>c.y===m/12).v:T.pts[m/12].v;
-  $('facts').innerHTML=(m===null?[]:[['Money you need by then',amt(pk/up(Math.floor(m/12)))],['It pays you',(words(p.spend)||full(p.spend))+' a month'],['Years of freedom',span(N-m)]]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  const inc=s.ev.filter(e=>e.cost>0&&e.age>=s.age&&e.age<s.till).map(e=>`${e.name||'Expense'} at ${e.age}`);
-  $('fnote').textContent=`${s.infl?`In today's value, after ${nf(s.infl,2)}% inflation a year. `:''}${inc.length?`Already includes ${inc.join(' and ')} from your Life plan.`:'Big expenses you add in Life count here too.'}`;
-  V={pts:[]};sel=-1;
-  $('how').textContent='Your freedom date is the first month from which your money can pay your monthly spending, raised for inflation every year, until the last age you chose. You keep investing until that month. It assumes the same return every year, so treat it as a guide and leave some room.';
-  save();
-}
-$('tiles').onclick=e=>{const b=e.target.closest('[data-tap]');if(!b)return;const t=b.dataset.tap,o=S.free.on;S.free.on=o.includes(t)?o.filter(x=>x!==t):[...o,t];draw();const g=$('big');g.classList.remove('lit');void g.offsetWidth;g.classList.add('lit')};
 function draw(){
   if(S.tab==='life'){drawLife();return}
-  if(S.tab==='free'){drawFree();return}
-  document.body.classList.remove('life','free');$('tap').hidden=true;asm();$('cmpS').hidden=$('gap').hidden=$('split').hidden=false;$('fix').hidden=true;
+  document.body.classList.remove('life');asm();$('cmpS').hidden=$('gap').hidden=$('split').hidden=false;$('fix').hidden=true;
   $('split').hidden=false;$('warn').textContent=$('fnote').textContent='';
   const t=S.tab,s=S[t],R=run(t,s),w=t==='swp',T=plural(s.years,'year'),per=PER[s.every];
   const first=y=>({y:0,a:s.init,v:s.init}),line=x=>w?x.rows:[first(),...x.rows];
@@ -631,7 +569,7 @@ function mark(){
 const pick=e=>{const b=$('svg').getBoundingClientRect(),n=V.pts.length-1;sel=Math.min(n,Math.max(0,Math.round((e.clientX-b.left-8)/(b.width-16)*n)));mark()};
 const off=()=>{sel=-1;mark()};
 let drag=-1;
-const pull=e=>{const b=$('svg').getBoundingClientRect(),s=V.life.s,a=Math.min(s.till-1,Math.max(s.age,s.age+Math.round((e.clientX-b.left-8)/(b.width-16)*(s.till-s.age)))),x=S.life.ev[drag];if(x&&x.age!==a){x.age=a;const f=$(`i-ev${drag}-age`);if(f)f.value=a;draw()}};
+const pull=e=>{const b=$('svg').getBoundingClientRect(),s=V.life.s,a=Math.min(s.till-1,Math.max(s.age,s.age+Math.round((e.clientX-b.left-8)/(b.width-16)*(s.till-s.age)))),x=S.life.ev[drag];if(x&&x.age!==a){x.age=a;$(`i-ev${drag}-age`).value=a;draw()}};
 $('svg').onpointerdown=e=>{const p=e.target.closest('.pin');if(p&&V.life){drag=+p.dataset.pin;e.preventDefault();$('svg').setPointerCapture(e.pointerId);off()}else pick(e)};
 $('svg').onpointermove=e=>drag<0?(e.target.closest('.pin')?off():pick(e)):pull(e);
 $('svg').onpointerup=$('svg').onpointercancel=()=>{drag=-1};
@@ -650,26 +588,26 @@ $('calc').onclick=()=>{
   if(b.getBoundingClientRect().top<120)scrollTo({top:Math.max(0,scrollY+$('res').getBoundingClientRect().top-24),behavior:calm?'auto':'smooth'});
   b.classList.remove('lit');void b.offsetWidth;b.classList.add('lit');
 };
-$('reset').onclick=()=>{if(S.tab==='free')S.life={...copy(DEF.life),infl:S.life.infl};S[S.tab]={...copy(DEF[S.tab]),infl:S[S.tab].infl};form();draw()};
+$('reset').onclick=()=>{S[S.tab]={...copy(DEF[S.tab]),infl:S[S.tab].infl};form();draw()};
 $('card').onclick=e=>{
   const x=e.target.closest('[data-del],[data-add]');
   if(x){if(x.dataset.add){const [name,y,cost]=PRE[x.dataset.add];S.life.ev.push({name,age:Math.min(109,S.life.age+y),cost})}else S.life.ev.splice(+x.dataset.del,1);form();draw();$(x.dataset.add?`i-ev${S.life.ev.length-1}-cost`:'w-ev').focus?.();return}
-  const b=e.target.closest('.seg button');if(!b)return;const v=b.dataset.v;own(b.dataset.k)[b.dataset.k]=isNaN(v)?v:+v;draw()};
+  const b=e.target.closest('.seg button');if(!b)return;const v=b.dataset.v;S[S.tab][b.dataset.k]=isNaN(v)?v:+v;draw()};
 $('gap').onclick=e=>{const b=e.target.closest('button');if(b){S.gap=+b.dataset.v;draw()}};
 $('all').onclick=()=>{open=!open;draw()};
 $('card').oninput=e=>{
   const k=e.target.dataset.k;
   if(e.target.dataset.ev){const x=S.life.ev[e.target.dataset.ev],k=e.target.dataset.f,t=e.target.value;x[k]=k==='name'?t:Math.min(k==='age'?110:1e10,Math.round(parseFloat(t.replace(/[^\d.]/g,''))||0));draw();return}
-  if(e.target.tagName==='SELECT'){own(k)[k]=+e.target.value;draw();return}
+  if(e.target.tagName==='SELECT'){S[S.tab][k]=+e.target.value;draw();return}
   const f=FORM[S.tab].find(x=>x.k===k);if(!f)return;
   let v=parseFloat(e.target.value.replace(/[^\d.]/g,''))||0;
   v=Math.min(f.max,Math.max(f.min,f.int?Math.round(v):v));
   if(S.tab==='life'&&k==='ret'&&S.life.stop>=S.life.ret){S.life.stop=v;$('i-stop').value=v} // SIP runs until retirement unless changed
-  if(k==='infl')for(const t of TABS)S[t].infl=v;else own(k)[k]=v;if(k==='buy')S.free.on=S.free.on.filter(x=>x!=='own').concat(v?'own':[]); // one inflation rate for all tabs
+  if(k==='infl')for(const t of TABS)S[t].infl=v;else S[S.tab][k]=v; // one inflation rate for all tabs
   draw();
 };
 $('card').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()});
-$('card').addEventListener('focusout',e=>{if(e.target.dataset?.f==='cost')e.target.value=nf(S.life.ev[e.target.dataset.ev]?.cost??0);const f=FORM[S.tab].find(x=>x.k===e.target.dataset?.k);if(f&&e.target.tagName==='INPUT')e.target.value=show(f,own(f.k)[f.k])});
+$('card').addEventListener('focusout',e=>{if(e.target.dataset?.f==='cost')e.target.value=nf(S.life.ev[e.target.dataset.ev]?.cost??0);const f=FORM[S.tab].find(x=>x.k===e.target.dataset?.k);if(f&&e.target.tagName==='INPUT')e.target.value=show(f,S[S.tab][f.k])});
 $('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.blur()});
 /* ---- sign-up (Netlify Forms) ---- */
 const NOTE='';
@@ -806,9 +744,9 @@ function excel(t){
 }
 let dl=null;window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
 const keep=async()=>{
-  const name=`aheadly-${S.tab==='free'?'life':S.tab}-plan.xlsx`,say=t=>{$('xlm').textContent=t;if(!$('jx').hidden)$('jm').textContent=t};
+  const name=`aheadly-${S.tab}-plan.xlsx`,say=t=>{$('xlm').textContent=t;if(!$('jx').hidden)$('jm').textContent=t};
   try{
-    const data=excel(S.tab==='free'?'life':S.tab);
+    const data=excel(S.tab);
     if(dl)await dl.save({filename:name,data});
     else if(window.claude?.use){say('Download is not available in this view. It works on the Aheadly website.');return}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
