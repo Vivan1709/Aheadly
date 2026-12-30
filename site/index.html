@@ -46,7 +46,7 @@ h1 a{display:block}
 <h1 class="t1">What corpus can you realistically build?</h1>
 <p class="t2">See what your SIP can grow to, what big expenses take out, and what you can withdraw every month.</p>
 <button type="button" class="go" data-plan="life">Plan my corpus</button>
-<p class="t3">Free. No login. Takes about a minute.</p></div>
+<p class="t3">Free. Just your name and email to start.</p></div>
 <div id="hl"><p><b>₹2.32 crore</b>corpus at 60, in today's value</p><p class="e"><b>₹95 lakh</b>left at 85</p><svg id="hc" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb728" stop-opacity=".55"/><stop offset="1" stop-color="#ffb728" stop-opacity=".12"/></linearGradient></defs><path d="M0 400L20 397L39 395L59 391L79 388L98 385L118 381L138 377L157 372L177 367L197 362L216 356L236 365L256 360L275 354L295 347L315 340L334 333L354 325L374 316L393 307L413 296L433 285L452 274L472 261L492 278L511 265L531 252L551 237L570 221L590 204L610 186L630 166L649 145L669 122L689 97L708 70L728 75L748 80L767 85L787 91L807 96L826 102L846 108L866 115L885 121L905 128L925 135L944 142L964 150L984 158L1003 166L1023 174L1043 183L1062 192L1082 201L1102 211L1121 221L1141 231L1161 242L1180 253L1200 265L1200 400L0 400Z" fill="url(#hg)"/><path d="M0 400L20 397L39 395L59 391L79 388L98 385L118 381L138 377L157 372L177 367L197 362L216 356L236 365L256 360L275 354L295 347L315 340L334 333L354 325L374 316L393 307L413 296L433 285L452 274L472 261L492 278L511 265L531 252L551 237L570 221L590 204L610 186L630 166L649 145L669 122L689 97L708 70L728 75L748 80L767 85L787 91L807 96L826 102L846 108L866 115L885 121L905 128L925 135L944 142L964 150L984 158L1003 166L1023 174L1043 183L1062 192L1082 201L1102 211L1121 221L1141 231L1161 242L1180 253L1200 265" fill="none" stroke="#ffb728" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="M708 70V400" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 7" vector-effect="non-scaling-stroke"/></svg></div>
 <section id="wait"><div class="w"><h2>A plan with real life in it</h2><dl><div><dt>Invest</dt><dd>₹15,000 a month from 24</dd></div><div><dt>Raise your SIP</dt><dd>5% every year</dd></div><div><dt>Home down payment</dt><dd>₹10 lakh at 35</dd></div><div><dt>Child's college</dt><dd>₹20 lakh at 48</dd></div><div class="k"><dt>By 60</dt><dd>₹2.32 crore</dd></div><div><dt>Withdraw</dt><dd>₹1 lakh a month from 60</dd></div><div class="k"><dt>By 80</dt><dd>₹1.33 crore left</dd></div><div class="k"><dt>By 85</dt><dd>₹95 lakh left</dd></div></dl>
 <p class="tv"><b>These are in today's value.</b> Prices rise every year, so we have already taken out inflation of 4.5% a year. Your account would show bigger numbers: about <b>₹11.3 crore at 60</b> and <b>₹13.9 crore at 85</b>. They buy what ₹2.32 crore and ₹95 lakh buy today.</p>
@@ -89,6 +89,7 @@ body{padding-bottom:74px}
 .life #facts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0 9px;border-top:1px solid #ffffff2e}
 .life #facts dt{font-size:17px}.life #facts dd{text-align:right;flex:none}
 .ev small{grid-column:1/-1;color:var(--vio);font-size:15px;line-height:1.3;margin-top:6px}.ev small:empty{display:none}
+#ahd{margin-top:14px;padding:12px 16px 9px;border-radius:14px;background:#ffffff14;max-width:520px}#ahd b{display:block;font-size:22px;line-height:1.15;color:var(--mari);font-weight:700;font-stretch:88%}#ahd span{font-size:15px;color:#ddd4fb}
 #fnote{color:var(--fdim);font-size:15px}#fnote:empty{display:none}
 @media(max-width:899px){.life #sum{order:1}.life #form{order:2}.life #xlw{order:3}}
 .life #low>:first-child{grid-column:1/-1}
@@ -163,7 +164,7 @@ select option{background:var(--card);color:var(--ink)}
 #reset{min-height:44px;background:none;border:0;color:#fff;text-decoration:underline;text-decoration-color:var(--lav);text-underline-offset:4px;padding:4px 0;margin-top:8px}
 </style>
 <section id="form" aria-label="Inputs"><div id="card"></div><button type="button" id="calc">Calculate</button><button type="button" id="reset">Reset to example</button></section>
-<section id="sum"><div id="split"></div><dl id="facts"></dl><p id="fnote"></p></section>
+<section id="sum"><div id="split"></div><dl id="facts"></dl><p id="fnote"></p><div id="ahd" hidden></div></section>
 <section id="xlw"><div id="xl"><button type="button" id="xlb">Download Excel model</button><p id="xlm" role="status">Every month, with payouts. Change a number in Excel and it recalculates.</p></div></section>
 </div></div></div>
 <style>
@@ -202,14 +203,19 @@ td:last-child{font-weight:600}
 .ans{font-size:clamp(34px,9vw,46px);line-height:1.02;font-weight:720;font-stretch:82%;margin:16px 0 4px}.ans+p{margin-bottom:6px}
 .db canvas{display:block;width:100%;height:190px;margin:12px 0 4px;border-radius:12px;background:#2b1479}
 .db ul{list-style:none;margin:12px 0 0;padding:0}.db li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 0 8px;border-top:1px solid var(--line)}.db li b{text-align:right;font-weight:650;flex:none;max-width:56%}.db li small{display:block;color:var(--dim);font-size:15px}.db li.win{margin:0 -10px;padding-inline:10px;border:0;border-radius:10px;background:var(--mari);color:#1e0c5c}.db li.win small{color:#4a2f00}
+#ddf{display:grid;gap:8px;margin:0}#ddf label input{font-size:18px;font-weight:500}#ddf fieldset{border:0;margin:0;padding:0}#ddf legend{color:var(--dim);font-size:15px;padding:4px 0 6px}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sg button{min-height:46px;border:0;border-radius:12px;background:var(--card);font-weight:600;padding:2px 4px 0}.sg [aria-pressed=true]{background:#5a35d6;color:#fff}
+#ddo li{display:block}#ddo li>b{display:block;max-width:none;text-align:left;overflow-wrap:anywhere}#ddo li small{overflow-wrap:anywhere}#ddo .sg{margin:8px 0 4px}#ddo .lk{min-height:36px;font-size:15px}
 .db .sm{color:var(--dim);font-size:15px;margin-top:12px}
 @media(min-width:900px){#dg{display:block;columns:2;column-gap:20px}#dg details{padding:4px 26px;margin-bottom:20px;break-inside:avoid}}
 </style>
 <div class="w"><section id="deep" hidden><h2>Test your plan</h2><p>These use the numbers you entered in Life.</p><div id="dg">
-<details open><summary><b>1,000 Markets</b><span>Does your plan survive bad years?</span></summary><div class="db"><button type="button" class="go2" id="mcb">Run 1,000 markets</button><div id="mco" role="status"></div></div></details>
+<details open><summary><b>Stress Test</b><span>Your plan in 1,000 good and bad markets</span></summary><div class="db"><button type="button" class="go2" id="mcb">Run 1,000 markets</button><div id="mco" role="status"></div></div></details>
 <details><summary><b>Loan or Wait</b><span>Pay cash, take a loan, or buy later?</span></summary><div class="db"><div class="ip" data-x="price,buy,lrate,lyrs,wait"></div><div id="lwo"></div></div></details>
+<details><summary><b>Loan Payoff</b><span>Pay your loan early, or invest that money?</span></summary><div class="db"><div class="ip" data-x="lb,li,le,lx"></div><div id="poo"></div></div></details>
 <details><summary><b>If I'm Not Here</b><span>Would your family be okay without your income?</span></summary><div class="db"><div class="ip" data-x="fam,famY,debt,cover"></div><div id="fmo"></div></div></details>
 <details><summary><b>Check-in</b><span>Are you ahead of your plan or behind it?</span></summary><div class="db"><div id="cio"></div></div></details>
+<details><summary><b>Decision Diary</b><span>Write down a money choice, then see if you were right</span></summary><div class="db"><form id="ddf"><label>What did you decide?<div><input id="dd1" maxlength="120" autocomplete="off" placeholder="Bought a used car" required></div></label><label>Why?<div><input id="dd2" maxlength="240" autocomplete="off" placeholder="Saves ₹4 lakh"></div></label><fieldset><legend>Look back in</legend><div class="sg"><button type="button" data-m="3" aria-pressed="false">3 months</button><button type="button" data-m="6" aria-pressed="true">6 months</button><button type="button" data-m="12" aria-pressed="false">1 year</button></div></fieldset><button class="go2">Save decision</button></form><div id="ddo"></div><p class="sm">Saved only on this device.</p></div></details>
 </div></section><div id="low">
 <details class="fold" open><summary><h2>If returns are higher or lower</h2></summary><p class="sub" id="sth"></p>
 <div class="seg" id="gap" role="group" aria-label="Stress test step"><button type="button" data-v="1">±1%</button><button type="button" data-v="2">±2%</button><button type="button" data-v="3">±3%</button><button type="button" data-v="5">±5%</button></div>
@@ -243,8 +249,8 @@ td:last-child{font-weight:600}
 .tool button{justify-self:start;min-height:44px;margin-top:6px;border:0;border-radius:12px;background:var(--soft);padding:2px 18px 0;font-weight:600}
 @media(min-width:900px){.tool{grid-template-columns:130px minmax(0,1fr) minmax(0,1.3fr) 150px;align-items:center}.tool button{margin:0;justify-self:end}}
 </style>
-<section id="about" class="w"><h2>Plan your future better</h2><p>Aheadly shows where your money could take you. Pick a tool, type a few numbers, and the answer appears as you type. It is free, needs no login, and your numbers stay on your device.</p>
-<div><div class="tool"><h3>Invest</h3><p><strong>Invest monthly, once, or both, and see what it grows to.</strong></p><p>Covers SIPs and compound interest in one place. Your money earns returns, and those returns earn returns too.</p><button type="button" data-go="sip">Try Invest</button></div><div class="tool"><h3>Goal</h3><p><strong>Know the amount you want? Find the SIP that gets you there.</strong></p><p>We work backwards from your target and date to the monthly amount you need today.</p><button type="button" data-go="goal">Try Goal</button></div><div class="tool"><h3>Life</h3><p><strong>See if your money will last through retirement.</strong></p><p>Four answers draw one curve: it rises while you save and falls while you spend. It also finds the age you could stop working, tests your plan against 1,000 markets, and checks it each month against your real balance.</p><button type="button" data-go="life">Try Life</button></div><div class="tool"><h3>SWP</h3><p><strong>Turn your savings into a regular income.</strong></p><p>Your money keeps earning while you withdraw. We show what is left, or when it runs out.</p><button type="button" data-go="swp">Try SWP</button></div></div></section>
+<section id="about" class="w"><h2>Plan your future better</h2><p>Aheadly shows where your money could take you. Pick a tool, type a few numbers, and the answer appears as you type. It is free, and your numbers stay on your device.</p>
+<div><div class="tool"><h3>Invest</h3><p><strong>Invest monthly, once, or both, and see what it grows to.</strong></p><p>Covers SIPs and compound interest in one place. Your money earns returns, and those returns earn returns too.</p><button type="button" data-go="sip">Try Invest</button></div><div class="tool"><h3>Goal</h3><p><strong>Know the amount you want? Find the SIP that gets you there.</strong></p><p>We work backwards from your target and date to the monthly amount you need today.</p><button type="button" data-go="goal">Try Goal</button></div><div class="tool"><h3>Life</h3><p><strong>See if your money will last through retirement.</strong></p><p>Four answers draw one curve: it rises while you save and falls while you spend. It also finds the age you could stop working, stress tests your plan in 1,000 markets, compares loans, and checks your real balance each month.</p><button type="button" data-go="life">Try Life</button></div><div class="tool"><h3>SWP</h3><p><strong>Turn your savings into a regular income.</strong></p><p>Your money keeps earning while you withdraw. We show what is left, or when it runs out.</p><button type="button" data-go="swp">Try SWP</button></div></div></section>
 <section id="join"><div class="w"><div><h2>Keep your plan on track</h2><p class="sub">Leave your name and email to hear about new tools and get tips for reviewing your plan.</p>
 <details><summary>How your details are used</summary><p>Only your name and email are sent. The numbers you type into the calculator stay in your browser. Your details are not sold. We email you only if you ask us to. To be removed, reply to any email and ask.</p></details></div>
 <form id="jf" name="signup" method="POST" data-netlify="true" netlify-honeypot="website"><input type="hidden" name="form-name" value="signup"><p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
@@ -280,11 +286,11 @@ td:last-child{font-weight:600}
 <input id="h-name" name="name" autocomplete="name" maxlength="80" placeholder="Your name" aria-label="Your name" required>
 <input id="h-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="Your email" aria-label="Your email" required>
 <button id="hb">Yes, email me</button><p class="m" id="hm" role="status">You can stop at any time.</p></form></dialog>
-<dialog id="gate" aria-labelledby="gt"><form id="gf" method="dialog"><h2 id="gt">Get your Excel model</h2><p>Enter your name and email, and the download starts.</p>
+<dialog id="gate" aria-labelledby="gt"><form id="gf" method="dialog"><h2 id="gt">Open your planner</h2><p id="gp">Enter your name and email to start. It is free.</p>
 <label class="l">Name<input id="g-name" name="name" autocomplete="name" maxlength="80" required></label>
 <label class="l">Email<input id="g-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
 <label class="c"><input id="g-ok" name="consent" type="checkbox" value="yes"><span>Also email me tips and new tools (optional)</span></label>
-<button id="gb">Download Excel</button><button type="button" class="x" id="gx">Not now</button>
+<button id="gb">Open my planner</button><button type="button" class="x" id="gx">Back to home page</button>
 <p class="m">We save your name and email to see who finds this useful. We email you only if you tick the box.</p></form></dialog>
 <script>
 {
@@ -372,7 +378,7 @@ function freeAt(s){ // first month from which the money lasts; null if that neve
   return b;
 }
 /* ---- state ---- */
-const DEF={tab:'sip',gap:1,x:{price:800000,buy:30,lrate:9.5,lyrs:5,wait:3,fam:0,famY:25,debt:0,cover:0},
+const DEF={tab:'sip',gap:1,x:{price:800000,buy:30,lrate:9.5,lyrs:5,wait:3,fam:0,famY:25,debt:0,cover:0,lb:2000000,li:9,le:25000,lx:5000},
  sip:{init:0,amt:15000,every:12,step:5,rate:12,comp:12,years:15,infl:4.5},
  goal:{amt:10000000,init:0,every:12,step:0,rate:12,comp:12,years:15,infl:4.5},
  swp:{src:'sip',own:5000000,amt:30000,every:12,step:0,rate:8,comp:12,years:25,infl:4.5},
@@ -484,7 +490,7 @@ function drawLife(){
   $('how').textContent='SIP goes in at the start of each month until you stop. Spending comes out at the end of each month after you retire, and rises with inflation once a year. Each big expense is paid at the start of the year you reach that age, at its inflated price. The amounts filled in are examples, so replace them with yours. The age you could stop working is the first month from which your money covers that spending until the last age, if you keep investing until then.';
   deep();save();
 }
-function draw(){
+function draw(){india();
   if(S.tab==='life'){drawLife();return}
   document.body.classList.remove('life');$('deep').hidden=true;asm();$('cmpS').hidden=$('gap').hidden=$('split').hidden=false;$('fix').hidden=true;
   $('split').hidden=false;$('warn').textContent=$('fnote').textContent='';
@@ -647,8 +653,8 @@ $('jf').onsubmit=async e=>{
 
 if(matchMedia('(min-width:900px)').matches)document.querySelectorAll('.fold').forEach(d=>d.open=true);
 // landing page for first visits, planner after that; the logo leads back
-const view=()=>{const h=location.hash;let seen=false;try{seen=localStorage.getItem('aheadly-seen')==='1'}catch{}document.body.classList.toggle('home',h==='#home'||(h!=='#plan'&&!seen));scrollTo(0,0)};
-const plan=t=>{try{localStorage.setItem('aheadly-seen','1')}catch{}document.body.classList.remove('home');if(location.hash!=='#plan')location.hash='plan';go(t);scrollTo(0,0)};
+const view=()=>{const h=location.hash;let seen=false;try{seen=localStorage.getItem('aheadly-seen')==='1'}catch{}document.body.classList.toggle('home',h==='#home'||(h!=='#plan'&&!seen));scrollTo(0,0);if($('gate').open&&document.body.classList.contains('home'))$('gate').close();door()};
+const plan=t=>{try{localStorage.setItem('aheadly-seen','1')}catch{}document.body.classList.remove('home');if(location.hash!=='#plan')location.hash='plan';go(t);scrollTo(0,0);door()};
 addEventListener('hashchange',view);
 $('home').onclick=e=>{const b=e.target.closest('[data-plan]');if(b)plan(b.dataset.plan)};
 $('about').onclick=e=>{const b=e.target.closest('[data-go]');if(b)plan(b.dataset.go)};
@@ -779,13 +785,15 @@ const keep=async()=>{
   }catch(e){say('The file was not saved. Tap the button to try again.')}
 };
 // ask for name and email once, then remember on this device
-$('xlb').onclick=()=>{if($('hi').open)bye();known?keep():$('gate').showModal()};
-$('jx').onclick=keep;$('gx').onclick=()=>$('gate').close();
-$('gate').onclick=e=>{if(e.target===$('gate'))$('gate').close()};
+$('xlb').onclick=()=>{if($('hi').open)bye();known?keep():ask()};
+$('jx').onclick=keep;
+/* Name and email are needed once per device to open the planner. Set MUST to false to make them optional again. */
+const MUST=true,ask=()=>{if($('hi').open)$('hi').close();if(!$('gate').open)$('gate').showModal()},door=()=>{if(MUST&&!known&&!document.body.classList.contains('home'))ask()};
+$('gx').onclick=()=>{$('gate').close();location.hash='home'};$('gate').addEventListener('cancel',e=>{e.preventDefault();$('gx').click()});
 $('gf').onsubmit=async e=>{
-  e.preventDefault();const b=$('gb'),d=new FormData(e.target);d.set('form-name','signup');d.set('website','');b.disabled=true;b.textContent='Preparing…';
+  e.preventDefault();const b=$('gb'),d=new FormData(e.target);d.set('form-name','signup');d.set('website','');b.disabled=true;b.textContent='Opening…';
   try{await post(d);remember()}catch{} // a failed send never blocks the download
-  b.disabled=false;b.textContent='Download Excel';$('gate').close();keep();
+  b.disabled=false;b.textContent='Open my planner';$('gate').close();scrollTo(0,0);
 };
 /* ---- welcome card: once per device, a few seconds after arriving, never while someone is typing ---- */
 let met=false;try{met=localStorage.getItem('aheadly-hi')==='1'}catch{}
@@ -806,19 +814,19 @@ $('hf').onsubmit=async e=>{
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);
 /* ---- test your plan ---- */
-const XF={price:['Price now','₹'],buy:['Buy at age',''],lrate:['Loan interest','','%'],lyrs:['Loan for','','years'],wait:['Or wait','','years'],fam:['They need, monthly','₹'],famY:['For how long','','years'],debt:['Loans to clear','₹'],cover:['Life cover you have','₹']};
-const xmax={buy:99,lrate:40,lyrs:30,wait:30,famY:60},small=k=>k in xmax;
-document.querySelectorAll('[data-x]').forEach(b=>b.innerHTML=b.dataset.x.split(',').map(k=>{const[l,p,q]=XF[k];return`<label>${l}<div>${p?`<i>${p}</i>`:''}<input id="x-${k}" data-xk="${k}" inputmode="${k==='lrate'?'decimal':'numeric'}" autocomplete="off">${q?`<i>${q}</i>`:''}</div></label>`}).join(''));
+const XF={price:['Price now','₹'],buy:['Buy at age',''],lrate:['Loan interest','','%'],lyrs:['Loan for','','years'],wait:['Or wait','','years'],fam:['They need, monthly','₹'],famY:['For how long','','years'],debt:['Loans to clear','₹'],cover:['Life cover you have','₹'],lb:['Loan left','₹'],li:['Interest','','%'],le:['EMI you pay','₹'],lx:['Extra each month','₹']};
+const xmax={buy:99,li:40,lrate:40,lyrs:30,wait:30,famY:60},small=k=>k in xmax;
+document.querySelectorAll('[data-x]').forEach(b=>b.innerHTML=b.dataset.x.split(',').map(k=>{const[l,p,q]=XF[k];return`<label>${l}<div>${p?`<i>${p}</i>`:''}<input id="x-${k}" data-xk="${k}" inputmode="${k==='lrate'||k==='li'?'decimal':'numeric'}" autocomplete="off">${q?`<i>${q}</i>`:''}</div></label>`}).join(''));
 const xval=k=>k==='fam'?S.x.fam||S.life.spend:S.x[k],xshow=()=>{for(const k in XF){const e=$('x-'+k);if(document.activeElement!==e)e.value=nf(xval(k),2)}};
 $('dg').oninput=e=>{const k=e.target.dataset.xk;if(!k)return;
-  if(k==='lrate'){const t=e.target.value.replace(/[^\d.]/g,'');e.target.value=t;S.x[k]=Math.min(40,parseFloat(t)||0)}
+  if(k==='lrate'||k==='li'){const t=e.target.value.replace(/[^\d.]/g,'');e.target.value=t;S.x[k]=Math.min(40,parseFloat(t)||0)}
   else{const t=e.target.value.replace(/\D/g,''),n=Math.min(xmax[k]||1e10,+t||0);S.x[k]=n;if(!small(k))e.target.value=t===''?'':nf(n)}
-  loan();family();save()};
+  loan();payoff();family();save()};
 $('dg').addEventListener('focusout',e=>{if(e.target.dataset.xk)setTimeout(xshow)});
 if(matchMedia('(min-width:900px)').matches)document.querySelectorAll('#dg details').forEach(d=>d.open=true);
 const pl=()=>{const s=norm(S.life);return{...s,ev:S.life.ev}},ageAt=(s,m)=>m===null?`Not before ${s.till}`:m===0?'Now':plural(s.age+Math.floor(m/12),'year')+(m%12?' '+plural(m%12,'month'):'');
 const fine=n=>n>=1e5?words(n):about(n);let mcKey='';
-function deep(){xshow();loan();family();checkin();const k=JSON.stringify([S.life]);if(mcKey&&mcKey!==k){mcKey='';$('mco').innerHTML='<p class="sm">Your plan changed. Run it again.</p>';$('mcb').textContent='Run 1,000 markets'}}
+function deep(){xshow();loan();payoff();family();checkin();diary();const k=JSON.stringify([S.life]);if(mcKey&&mcKey!==k){mcKey='';$('mco').innerHTML='<p class="sm">Your plan changed. Run it again.</p>';$('mcb').textContent='Run 1,000 markets'}}
 /* 1,000 Markets: every month gets a random return around the plan's average. Shares swing 18% a year, calmer money after retiring 10%. */
 function shocks(n,months){let a=20261230;const rnd=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},z=new Float32Array(n*months);for(let i=0;i<z.length;i+=2){const r=Math.sqrt(-2*Math.log(1-rnd())),b=2*Math.PI*rnd();z[i]=r*Math.cos(b);if(i+1<z.length)z[i+1]=r*Math.sin(b)}return z}
 function market(s,z,off,n,amt,track){
@@ -836,7 +844,7 @@ $('mcb').onclick=()=>{
   const win=res.filter(r=>r.ok).length,life=res.map(r=>r.dry??999).sort((a,b)=>a-b),q=p=>life[Math.floor(p*N)],say=a=>a===999?`Lasts past ${s.till}`:`Runs out at ${a}`;
   const good=a=>{let w=0;for(let i=0;i<500;i++)w+=market(s,z,i*n,n,a,null).ok;return w>=400};
   let need=0;if(win<800&&s.stop>s.age){let a=s.amt,b=Math.max(1000,s.amt*2);while(!good(b)&&b<1e8){a=b;b*=2}if(b<1e8){for(let i=0;i<11;i++){const m=(a+b)/2;good(m)?b=m:a=m}need=Math.ceil(b/500)*500}}
-  $('mco').innerHTML=`<p class="ans">${nf(win)} of 1,000 made it</p><p>In ${nf(win)} markets, your money covered everything until ${s.till}.</p><canvas id="mcc" role="img" aria-label="${win} of 1,000 simulated markets last until ${s.till}"></canvas><ul><li><span>If markets are kind<small>Best 1 in 10</small></span><b>${say(q(.9))}</b></li><li><span>If markets are average</span><b>${say(q(.5))}</b></li><li><span>If markets are rough<small>Worst 1 in 10</small></span><b>${say(q(.1))}</b></li>${need?`<li class="win"><span>To survive 8 in 10</span><b>Invest ${full(need)} a month</b></li>`:''}</ul><p class="sm">Keeps your average return but lets each month swing: about 18% a year while you work and 10% after. A test, not a forecast.</p>`;
+  $('mco').innerHTML=`<p class="ans">It survives ${Math.round(win/100)} in 10</p><p>In ${nf(win)} of 1,000 markets, your money covered everything until ${s.till}.</p><canvas id="mcc" role="img" aria-label="${win} of 1,000 simulated markets last until ${s.till}"></canvas><ul><li><span>If markets are kind<small>Best 1 in 10</small></span><b>${say(q(.9))}</b></li><li><span>If markets are average</span><b>${say(q(.5))}</b></li><li><span>If markets are rough<small>Worst 1 in 10</small></span><b>${say(q(.1))}</b></li>${need?`<li class="win"><span>To survive 8 in 10</span><b>Invest ${full(need)} a month</b></li>`:''}</ul><p class="sm">Keeps your average return but lets each month swing: about 18% a year while you work and 10% after. A test, not a forecast.</p>`;
   const c=$('mcc'),W=c.width=c.clientWidth*2,H=c.height=380,x=c.getContext('2d'),top=Math.max(1,L.map(([t])=>Math.max(...t)).sort((a,b)=>a-b)[Math.floor(L.length*.85)]);
   x.lineWidth=2;for(const[t,ok]of L){x.strokeStyle=ok?'#ffb72870':'#a996ff66';x.beginPath();t.forEach((v,i)=>x.lineTo(i/(t.length-1)*W,H-6-Math.min(1.2,v/top)*(H-30)));x.stroke()}
   mcKey=JSON.stringify([S.life]);$('mcb').textContent='Run it again after a change';
@@ -852,6 +860,37 @@ function loan(){
   const ok=rows.filter(r=>r[3]!==null),best=ok.length?Math.min(...ok.map(r=>r[3])):null,base=freeAt(s),w=ok.find(r=>r[3]===best);
   $('lwo').innerHTML=`<p class="ans">${!w?'Not affordable yet':{cash:'Pay cash',loan:'Take the loan',wait:`Wait ${plural(X.wait,'year')}`}[w[0]]}</p><p>${!w?'None of these fit your plan. Try a lower price or a later age.':`This lets you stop working soonest${ok.length>1?'':' of the ones you can afford'}.`}</p><ul>${rows.map(r=>`<li class="${r===w?'win':''}"><span>${r[1]}<small>${r[2]}</small></span><b>${r[4]||'Stop at '+ageAt(s,r[3])}</b></li>`).join('')}<li><span>Don't buy it</span><b>Stop at ${ageAt(s,base)}</b></li></ul><p class="sm">The EMI comes out of your monthly investment. ${w?.[0]==='loan'?`The loan wins only because your plan earns ${nf(s.rate,2)}% and the loan costs ${nf(X.lrate,2)}%. The EMI is certain, the return is not.`:'A loan can look better if you expect high returns, but the EMI is certain and returns are not.'}</p>`;
 }
+/* Loan Payoff: pay extra into the loan, or invest the extra? Both compared on the day the loan would have ended anyway. */
+function payoff(){
+  const X=S.x,s=pl(),r=X.li/1200,run=e=>{let b=X.lb,n=0,t=0;while(b>.005&&n<1200){const i=b*r;t+=i;b=b+i-Math.min(b+i,X.le+e);n++;if(b>=X.lb*3)return null}return b>.005?null:{n,t}};
+  const o=$('poo'),A=run(0),B=run(X.lx);
+  if(!X.lb||!X.le){o.innerHTML='<p class="sm">Enter what is left on your loan and your EMI.</p>';return}
+  if(!A){o.innerHTML=`<p class="ans">This EMI is too low</p><p>It doesn't cover the interest of ${full(X.lb*r)} a month, so the loan never ends.${B?` With the extra, it ends in ${span(B.n)}.`:''}</p>`;return}
+  if(!X.lx){o.innerHTML=`<p class="ans">Free in ${span(A.n)}</p><p>You'll pay ${fine(A.t)} more in interest. Add an extra amount to see what it saves.</p>`;return}
+  const g=grow(s.rate,s.comp);let a=0,b=0;for(let k=0;k<A.n;k++){a=(a+(k>=B.n?X.le+X.lx:0))*g;b=(b+X.lx)*g}
+  // month B.n is only partly used up by the loan; the rest of that instalment is ignored in both, which slightly favours investing
+  const pay=a>=b,d=Math.abs(a-b);
+  o.innerHTML=`<p class="ans">${span(A.n-B.n)||'Same month'}${A.n>B.n?' sooner':''}</p><p>Paying ${full(X.lx)} extra clears your loan in <b>${span(B.n)}</b> instead of ${span(A.n)}, and saves <b>${fine(A.t-B.t)}</b> in interest.</p><ul><li class="${pay?'win':''}"><span>Pay the loan early<small>Then invest the EMI and the extra</small></span><b>${fine(a)}</b></li><li class="${pay?'':'win'}"><span>Invest the extra instead<small>Keep the loan as it is</small></span><b>${fine(b)}</b></li></ul><p class="sm">What you'd have in ${span(A.n)}, when the loan was due to end. ${d<b*.05?'They are close.':pay?'Paying early wins here.':`Investing wins only if you really earn ${nf(s.rate,2)}% a year. Interest saved is certain.`} Tax breaks and prepayment charges are not included.</p>`;
+}
+/* Ahead of India: monthly spending per person from the government's HCES 2023-24 survey, average of each group placed at its middle */
+const MID=[2.5,7.5,15,25,35,45,55,65,75,85,92.5,97.5],RUR=[1677,2126,2473,2833,3162,3498,3866,4304,4885,5763,6929,10137],URB=[2376,3093,3687,4353,4979,5622,6334,7199,8353,10139,12817,20310];
+const rank=(x,T)=>{if(x<=T[0])return MID[0]*x/T[0];for(let i=1;i<12;i++)if(x<=T[i])return MID[i-1]+(MID[i]-MID[i-1])*(x-T[i-1])/(T[i]-T[i-1]);return 100-2.5*(T[11]/x)**2};
+const ahead=x=>Math.min(99,Math.floor(.69*rank(x,RUR)+.31*rank(x,URB)));
+function india(){
+  const t=S.tab,x=t==='life'?S.life.amt:t==='sip'?S.sip.amt*S.sip.every/12:0,p=x>0?ahead(x):0,e=$('ahd');e.hidden=p<20;
+  if(p>=20)e.innerHTML=`<b>Ahead of ${p}% of India</b><span>You invest ${full(x)} a month. About ${p}% of Indians spend less than that on everything. Our estimate from the government's 2023-24 spending survey, per person.</span>`;
+}
+/* Decision Diary: kept on this device only */
+let DD=[];try{const d=JSON.parse(localStorage.getItem('aheadly-diary'));if(Array.isArray(d))DD=d.filter(e=>typeof e?.a==='string'&&Number.isFinite(e.t)&&Number.isFinite(e.due)).slice(-200)}catch{}
+let ddm=6;const keepDD=()=>{try{localStorage.setItem('aheadly-diary',JSON.stringify(DD))}catch{}};
+function diary(){
+  const now=Date.now(),day=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),done=DD.filter(e=>e.r==='y'||e.r==='n'),ok=done.filter(e=>e.r==='y').length;
+  const order=[...DD.keys()].sort((a,b)=>{const f=i=>DD[i].r?2:DD[i].due<=now?0:1;return f(a)-f(b)||DD[b].t-DD[a].t});
+  $('ddo').innerHTML=(done.length?`<p class="ans">Right ${ok} of ${done.length} times</p>`:'')+(DD.length?`<ul>${order.map(i=>{const e=DD[i],due=!e.r&&e.due<=now;return`<li><b>${esc(e.a)}</b>${e.w?`<small>${esc(e.w)}</small>`:''}<small>${day(e.t)}. ${e.r==='y'?'You were right.':e.r==='n'?"You'd choose differently.":due?'Time to look back. Were you right?':`Look back on ${day(e.due)}.`}</small>${due?`<div class="sg"><button type="button" data-d="${i}" data-r="y">Yes</button><button type="button" data-d="${i}" data-r="n">No</button><button type="button" data-d="${i}" data-r="w">Ask later</button></div>`:''}<button type="button" class="lk" data-d="${i}" data-r="x">Delete</button></li>`}).join('')}</ul>`:'');
+}
+$('ddf').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;ddm=+b.dataset.m;$('ddf').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('ddf').onsubmit=e=>{e.preventDefault();const a=$('dd1').value.trim();if(!a){$('dd1').focus();return}const d=new Date();d.setMonth(d.getMonth()+ddm);DD.push({t:Date.now(),a,w:$('dd2').value.trim(),due:+d,r:''});keepDD();$('dd1').value=$('dd2').value='';diary()};
+$('ddo').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=+b.dataset.d,r=b.dataset.r;if(r==='x'){if(b.textContent!=='Tap again to delete'){b.textContent='Tap again to delete';return}DD.splice(i,1)}else if(r==='w'){const d=new Date();d.setMonth(d.getMonth()+3);DD[i].due=+d}else DD[i].r=r;keepDD();diary()};
 /* If I'm Not Here: money needed today to replace you, set against what is already there */
 function family(){
   const s=pl(),X={...S.x,famY:Math.max(1,S.x.famY)},m=xval('fam'),g=grow(s.rate2,s.comp),i=1+s.infl/100;let v=0;
@@ -881,7 +920,7 @@ $('cio').addEventListener('click',e=>{const id=e.target.id;
     else{const z=LOG.l.at(-1);if(new Date(z.t).toDateString()===new Date(now).toDateString()){z.v=v;z.t=now;if(LOG.l.length===1)LOG.b=b()}else LOG.l.push({t:now,v})}
     document.activeElement?.blur();keepLog();S.life.init=v;form();draw()}
   if(id==='ciu'){const was=+LOG.b.was||0;LOG.l.pop();if(!LOG.l.length)LOG=null;keepLog();S.life.init=LOG?LOG.l.at(-1).v:was;form();draw()}});
-const start=d=>{try{load(JSON.parse(localStorage.getItem('calc1')))}catch{}load(d);go(S.tab)};
+const start=d=>{try{load(JSON.parse(localStorage.getItem('calc1')))}catch{}load(d);go(S.tab);door()};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
